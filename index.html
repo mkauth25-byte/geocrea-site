@@ -69,6 +69,32 @@ h2{font-size:clamp(28px,4.6vw,42px);text-align:center;margin-bottom:12px}
 .ideal{margin-top:12px;background:rgba(238,123,42,.16);border-left:4px solid var(--orange);padding:10px 12px;border-radius:8px;font-size:15px}
 .ideal b{color:var(--gold)}
 @media(min-width:860px){.kit.on{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:start}.kit .pill{margin-top:0}}
+/* kits v2 */
+.kit .kv{position:relative}
+.kit .kv .cnt{position:absolute;left:10px;bottom:10px;background:rgba(14,26,51,.88);color:#fff;font-weight:800;font-size:13px;border-radius:99px;padding:5px 12px;border:1px solid rgba(255,255,255,.25)}
+.kit .kv .cnt b{color:var(--gold)}
+.pages{grid-column:1/-1;margin-top:16px;border-top:1px dashed rgba(255,255,255,.18);padding-top:14px}
+.pages h4{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+.pages h4 small{color:#fff;opacity:.7;text-transform:none;letter-spacing:0;font-weight:600}
+.pstrip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.pstrip button{flex:0 0 108px;scroll-snap-align:start;border:0;padding:0;background:#fff;border-radius:8px;cursor:zoom-in;overflow:hidden;box-shadow:0 6px 14px rgba(0,0,0,.35);position:relative}
+.pstrip img{aspect-ratio:8.5/11;object-fit:cover;width:100%}
+.pstrip button span{position:absolute;left:0;right:0;bottom:0;background:rgba(14,26,51,.85);color:#fff;font-size:11px;font-weight:700;padding:3px 4px;line-height:1.2}
+.knav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
+.knav button{background:transparent;border:2px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;padding:8px 16px;font:inherit;font-weight:800;cursor:pointer}
+.knav span{font-size:13px;opacity:.75}
+.tab.bn{border-style:dashed;border-color:rgba(245,183,0,.6)}
+.tab.bn.on{border-style:solid;border-color:var(--gold)}
+.lbox{position:fixed;inset:0;z-index:100;background:rgba(5,10,22,.92);display:none;align-items:center;justify-content:center;padding:18px;flex-direction:column}
+.lbox.on{display:flex}
+.lbox .fr{position:relative;max-width:min(560px,94vw)}
+.lbox img{max-height:78vh;width:auto;border-radius:10px;background:#fff}
+.lbox .wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-family:Fraunces,serif;font-size:clamp(34px,9vw,64px);color:rgba(14,26,51,.13);transform:rotate(-28deg);font-weight:800;letter-spacing:.1em}
+.lbox p{color:#fff;margin-top:10px;font-weight:700;text-align:center}
+.lbox .x{position:absolute;top:12px;right:14px;background:var(--gold);border:2px solid #000;border-radius:50%;width:42px;height:42px;font-size:22px;font-weight:900;cursor:pointer}
+.lbox .ar{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);color:#fff;border:0;width:44px;height:64px;font-size:28px;cursor:pointer;border-radius:10px}
+.lbox .ar.l{left:6px}.lbox .ar.r{right:6px}
+.fp img{cursor:zoom-in}
 /* slider */
 .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 16px}
 .chip{border:2px solid var(--navy);background:#fff;border-radius:99px;padding:7px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
@@ -160,7 +186,7 @@ footer a{color:#cbd3e6}
 <section class="dark">
  <div class="w">
   <h2>4 kits. El mundo entero, <span class="hl">con las manos.</span></h2>
-  <p class="lead">Toca un kit para ver lo que trae.</p>
+  <p class="lead">Toca un kit, desliza o usa las flechas para ver todo lo que trae, página por página.</p>
   <div class="tabs" id="tabs"></div>
   <div id="kits"></div>
   <a class="btn cta" href="#oferta">QUIERO LOS 4 KITS · <span class="pr">US$ 6,90</span> →</a>
@@ -274,6 +300,7 @@ footer a{color:#cbd3e6}
  </div>
 </section>
 
+<div class="lbox" id="lb"><button class="x" id="lbx" aria-label="Cerrar">×</button><button class="ar l" id="lbl" aria-label="Anterior">‹</button><div class="fr"><img id="lbi" alt=""><div class="wm">MUESTRA</div></div><p id="lbt"></p><button class="ar r" id="lbr" aria-label="Siguiente">›</button></div>
 <footer>GeoCrea · Material educativo digital para imprimir. Las fotos de proyectos armados son ilustrativas.<br>Este sitio no forma parte de Facebook ni de Meta Platforms, Inc.</footer>
 
 <div class="sticky" id="sticky"><div>GeoCrea · 4 kits + bonus<br><b class="pr">US$ 6,90</b> <s class="an" style="opacity:.6">US$ 27</s></div><a class="cta" href="#oferta">QUIERO →</a></div>
@@ -289,14 +316,28 @@ document.querySelectorAll('.cta').forEach(a=>a.href=url);
 document.querySelectorAll('.pr').forEach(e=>e.textContent=C.PRECO);document.querySelectorAll('.an').forEach(e=>e.textContent=C.ANCORA);
 // kits
 const K=[
- {n:'Kit 1',t:'Mapas y Puntos Cardinales',s:'Mapas',img:'d519d7a1a6be3bc5a5ac7fcd7c54c5a5',tag:'Lee cualquier mapa como un explorador.',li:['Triorama de los puntos cardinales','Mapa del tesoro con solapas + búsqueda del tesoro','Rueda de los husos horarios','Deslizador de latitud y longitud + mapa misterioso','Mini libro "Las partes de un mapa"','Rosa de los vientos para armar'],to:'Puntos cardinales, partes de un mapa, cuadrícula, latitud y longitud, husos horarios.',id:'empezar el año con mapas que de verdad recuerdan.'},
- {n:'Kit 2',t:'Continentes y Océanos',s:'Continentes',img:'9dbba1f67f656aa94073f976ee5303d8',tag:'Una vuelta al mundo, un continente a la vez.',li:['Mapa del mundo para recortar y pegar, con clave','Mini kit de América: libro de solapas','Mini kit de África y Europa: tarjetas plegables','Mini kit de Asia, Oceanía y Antártida: código secreto','Rueda giratoria de los océanos'],to:'Los 7 continentes y los 5 océanos, paisajes y animales de cada uno.',id:'una vuelta al mundo, un continente por semana.'},
- {n:'Kit 3',t:'El Interior de la Tierra',s:'Interior Tierra',img:'0ed4e3abe065d75f2d3b9b0841089226',tag:'Abre el planeta y descubre qué hay dentro.',li:['Libro pop-up de las capas de la Tierra','Volcán 3D de papel','Diorama del volcán que se abre','Triorama del ciclo de las rocas','Rompecabezas de Pangea','Perfil del suelo con solapas','Mini libro de los tipos de rocas'],to:'Capas de la Tierra, volcanes, Pangea y placas tectónicas, rocas y suelo.',id:'la unidad en la que cada niño termina con su volcán.'},
- {n:'Kit 4',t:'La Tierra y el Espacio',s:'Espacio',img:'46b81b70b62ded321be4e4cadc77c7cb',tag:'La Luna, las estaciones y un sistema solar que gira.',li:['Sistema solar en espiral para colgar','Móvil de los planetas','Fases de la Luna con deslizador','Eclipses con solapas','Globo terráqueo de papel de 12 gajos','Rueda de las estaciones','Telescopio de constelaciones'],to:'Rotación y traslación, estaciones, fases de la Luna, eclipses y sistema solar.',id:'el proyecto más "¡guau!" del año.'}];
+ {n:'Kit 1',t:'Mapas y Puntos Cardinales',s:'Mapas',img:'d519d7a1a6be3bc5a5ac7fcd7c54c5a5',pr:7,tag:'Lee cualquier mapa como un explorador.',li:['Triorama de los puntos cardinales','Mapa del tesoro con solapas + búsqueda del tesoro','Rueda de los husos horarios','Deslizador de latitud y longitud + mapa misterioso','Mini libro "Las partes de un mapa"','Rosa de los vientos para armar'],to:'Puntos cardinales, partes de un mapa, cuadrícula, latitud y longitud, husos horarios.',id:'empezar el año con mapas que de verdad recuerdan.',pg:[['2946968d9ba1aa82173e229243e20b2c','Portada'],['6d6696d42820e8a7953b5f2828536428','Triorama'],['fa8a303b4eaf3a1b793d1425845b922e','Mapa del tesoro'],['985acae9ebeb7b0c01b0d831f2d8048d','Búsqueda del tesoro'],['6f63e9b9800963b543dbfd36f493694d','Husos horarios'],['0d9699224e6f56a2e776f630b35d6a6a','Latitud y longitud'],['869271fdb4f2d7ff052d7c7c2c080a0b','Mini libro'],['4e37d95fd5eec3e3f99a8b1f09bc43d7','Rosa de los vientos']]},
+ {n:'Kit 2',t:'Continentes y Océanos',s:'Continentes',img:'9dbba1f67f656aa94073f976ee5303d8',pr:6,tag:'Una vuelta al mundo, un continente a la vez.',li:['Mapa del mundo para recortar y pegar, con clave','Mini kit de América: libro de solapas','Mini kit de África y Europa: tarjetas plegables','Mini kit de Asia, Oceanía y Antártida: código secreto','Rueda giratoria de los océanos'],to:'Los 7 continentes y los 5 océanos, paisajes y animales de cada uno.',id:'una vuelta al mundo, un continente por semana.',pg:[['73cd6e8785f72aadb87a84dd42e87dee','Portada'],['5ae712eb54dfd87ee2b1900e0085a518','Mapa base'],['9589f8d07e2f708253ae44a27344ddee','Piezas de continentes'],['5c2f2c0618047ef2c26deced20ca23db','Mini kit América'],['06a0574d5332c9b40b5db3bba1be2504','África y Europa','png'],['369a5c1aad38c9da3732dba122c416d4','Asia, Oceanía, Antártida'],['84b675b2cbe32cbfeeabb21461975bc6','Rueda de los océanos']]},
+ {n:'Kit 3',t:'El Interior de la Tierra',s:'Interior Tierra',img:'0ed4e3abe065d75f2d3b9b0841089226',pr:7,tag:'Abre el planeta y descubre qué hay dentro.',li:['Libro pop-up de las capas de la Tierra','Volcán 3D de papel','Diorama del volcán que se abre','Triorama del ciclo de las rocas','Rompecabezas de Pangea','Perfil del suelo con solapas','Mini libro de los tipos de rocas'],to:'Capas de la Tierra, volcanes, Pangea y placas tectónicas, rocas y suelo.',id:'la unidad en la que cada niño termina con su volcán.',pg:[['aaa7c957363de892b8271cd735c42702','Portada'],['58fc942ef090c709fd1bf1a5518b89ff','Capas pop-up'],['756e3c342e42b180e35dddb500da2e2f','Volcán 3D'],['c114425a285dae1d5491c85238076475','Diorama del volcán'],['29803a3468dd85230e6dabe36575a027','Ciclo de las rocas'],['1bf8b33b2b5e5e54885628bc11d65bf1','Pangea'],['b0be5c2ba73061aeed2b052b2aa77120','Perfil del suelo'],['61affc8874a6eecdde76153513b92948','Mini libro rocas']]},
+ {n:'Kit 4',t:'La Tierra y el Espacio',s:'Espacio',img:'46b81b70b62ded321be4e4cadc77c7cb',pr:7,tag:'La Luna, las estaciones y un sistema solar que gira.',li:['Sistema solar en espiral para colgar','Móvil de los planetas','Fases de la Luna con deslizador','Eclipses con solapas','Globo terráqueo de papel de 12 gajos','Rueda de las estaciones','Telescopio de constelaciones'],to:'Rotación y traslación, estaciones, fases de la Luna, eclipses y sistema solar.',id:'el proyecto más "¡guau!" del año.',pg:[['09585d73dec68a3a3c22b88f674c9595','Portada'],['bcc31748adbb5e291b55d53a380d7341','Sistema solar espiral'],['2e272c495e16d5269c61602c468242af','Móvil'],['7f3f8207a99795ee79be3319d29b75b5','Fases de la Luna'],['704a0a62a7b30be25c6d2b109222d7ee','Eclipses'],['9d58720803af7a43459c46daded19ce3','Globo 12 gajos','png'],['4b45fb6f991917882e794e3e197f5194','Estaciones'],['9a0c80313d3239119755ccf182a76a6a','Telescopio']]},
+ {n:'Bonus',t:'Juego "Vuelta al Mundo"',s:'Juego de mesa',bn:1,img:'5e53fa540ac916050880f4db97837a9b',pr:0,tag:'Repasan todo lo que aprendieron… jugando.',li:['Tablero ilustrado para imprimir','96 tarjetas de preguntas en 4 categorías','Reglas simples para 2 a 6 jugadores','Respuestas en cada tarjeta','+ Guía para el adulto con todas las respuestas de los kits'],to:'Mapas, continentes y océanos, interior de la Tierra y espacio.',id:'cerrar la unidad o un viernes en familia.',pg:[['6e3ee9011589c8deeb4db626ae61a12d','Portada'],['5e53fa540ac916050880f4db97837a9b','Tablero']]}];
 const tabs=document.getElementById('tabs'),kits=document.getElementById('kits');
-K.forEach((k,i)=>{tabs.insertAdjacentHTML('beforeend',`<button class="tab${i?'':' on'}" data-i="${i}"><img loading="lazy" src="${I(k.img,300)}" alt=""><b>${k.n}</b><small>${k.s}</small></button>`);
- kits.insertAdjacentHTML('beforeend',`<div class="kit${i?'':' on'}"><img loading="lazy" src="${I(k.img,900)}" alt="${k.t}"><div><span class="pill">${k.n.toUpperCase()}</span><h3>${k.t}</h3><p class="tag">${k.tag}</p><ul>${k.li.map(x=>'<li>'+x+'</li>').join('')}</ul><p class="topics"><b>Temas:</b> ${k.to}</p><div class="ideal"><b>Ideal para:</b> ${k.id}</div></div></div>`)});
-tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;const i=+b.dataset.i;tabs.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('on',i===j));kits.querySelectorAll('.kit').forEach((t,j)=>t.classList.toggle('on',i===j))});
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbt=document.getElementById('lbt');let LS=[],LI=0;
+const showLB=()=>{const p=LS[LI];lbi.src=I(p[0],700,p[2]);lbt.textContent=p[3]+' · '+p[1]+'  ('+(LI+1)+'/'+LS.length+')'};
+const openLB=(list,i)=>{LS=list;LI=i;showLB();lb.classList.add('on')};
+document.getElementById('lbx').onclick=()=>lb.classList.remove('on');lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on')});
+document.getElementById('lbl').onclick=()=>{LI=(LI-1+LS.length)%LS.length;showLB()};document.getElementById('lbr').onclick=()=>{LI=(LI+1)%LS.length;showLB()};
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')document.getElementById('lbr').click();if(e.key==='ArrowLeft')document.getElementById('lbl').click()});
+let ltx=0;lb.addEventListener('touchstart',e=>ltx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-ltx;if(Math.abs(d)>40)(d<0?document.getElementById('lbr'):document.getElementById('lbl')).click()});
+K.forEach((k,i)=>{k.pg.forEach(p=>p[3]=k.n+' '+k.s);
+ tabs.insertAdjacentHTML('beforeend',`<button class="tab${i?'':' on'}${k.bn?' bn':''}" data-i="${i}"><img loading="lazy" src="${I(k.img,300)}" alt=""><b>${k.n}</b><small>${k.s}</small></button>`);
+ const cnt=k.bn?`<b>96</b> tarjetas · <b>tablero</b>`:`<b>${k.pr}</b> proyectos · <b>${k.pg.length}</b> páginas`;
+ kits.insertAdjacentHTML('beforeend',`<div class="kit${i?'':' on'}" data-i="${i}"><div class="kv"><img loading="lazy" src="${I(k.img,900)}" alt="${k.t}"><span class="cnt">${cnt}</span></div><div><span class="pill">${k.n.toUpperCase()}${k.bn?' · GRATIS':''}</span><h3>${k.t}</h3><p class="tag">${k.tag}</p><ul>${k.li.map(x=>'<li>'+x+'</li>').join('')}</ul><p class="topics"><b>Temas:</b> ${k.to}</p><div class="ideal"><b>Ideal para:</b> ${k.id}</div></div><div class="pages"><h4>Mira las páginas por dentro <small>toca para ampliar</small></h4><div class="pstrip">${k.pg.map((p,j)=>`<button data-k="${i}" data-j="${j}"><img loading="lazy" src="${I(p[0],260,p[2])}" alt="${p[1]}"><span>${p[1]}</span></button>`).join('')}</div></div><div class="knav" style="grid-column:1/-1"><button data-d="-1">‹ Anterior</button><span>${i+1} de ${K.length}</span><button data-d="1">Siguiente ›</button></div></div>`)});
+const setK=i=>{i=(i+K.length)%K.length;tabs.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('on',i===j));kits.querySelectorAll('.kit').forEach((t,j)=>t.classList.toggle('on',i===j));const t=tabs.children[i];tabs.scrollTo({left:t.offsetLeft-tabs.offsetLeft-20,behavior:'smooth'})};
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)setK(+b.dataset.i)});
+kits.addEventListener('click',e=>{const p=e.target.closest('.pstrip button');if(p){openLB(K[+p.dataset.k].pg,+p.dataset.j);return}const n=e.target.closest('.knav button');if(n){const cur=+n.closest('.kit').dataset.i;setK(cur+ +n.dataset.d);kits.scrollIntoView({behavior:'smooth',block:'start'})}});
+let ktx=0;kits.addEventListener('touchstart',e=>{if(e.target.closest('.pstrip'))return;ktx=e.touches[0].clientX},{passive:true});kits.addEventListener('touchend',e=>{if(e.target.closest('.pstrip')||!ktx)return;const d=e.changedTouches[0].clientX-ktx;ktx=0;if(Math.abs(d)>60){const cur=+kits.querySelector('.kit.on').dataset.i;setK(cur+(d<0?1:-1))}});
+window.__openLB=openLB;
 // slider
 const P=[['🌋 Volcán','756e3c342e42b180e35dddb500da2e2f','81bf60d4142454b479ab87f3a5dc9a0a','png'],['🧭 Triorama','6d6696d42820e8a7953b5f2828536428','61f64f11bbcdc333fe5474c9052e6164','jpg'],['🪐 Sistema solar','bcc31748adbb5e291b55d53a380d7341','67b81d6e05a43da2e4a0c937add420f4','jpg']];
 const chips=document.getElementById('chips'),cA=document.getElementById('cA'),cB=document.getElementById('cB');
@@ -310,7 +351,8 @@ let drag=false;const mv=e=>{if(!drag)return;const r=cmp.getBoundingClientRect();
 cmp.addEventListener('pointerdown',e=>{drag=true;mv(e)});addEventListener('pointerup',()=>drag=false);cmp.addEventListener('pointermove',mv);
 // flip pages
 const F=[['Kit 1','Arma un mapa del tesoro con solapas 🏴‍☠️','fa8a303b4eaf3a1b793d1425845b922e'],['Kit 1','Rueda de los husos horarios 🕒','6f63e9b9800963b543dbfd36f493694d'],['Kit 2','Pega los continentes en su lugar 🌎','9589f8d07e2f708253ae44a27344ddee'],['Kit 2','Rueda giratoria de los océanos 🐋','84b675b2cbe32cbfeeabb21461975bc6'],['Kit 3','Las capas de la Tierra en pop-up 🌍','58fc942ef090c709fd1bf1a5518b89ff'],['Kit 3','Diorama: ¿qué hay dentro del volcán? 🌋','c114425a285dae1d5491c85238076475'],['Kit 4','Fases de la Luna con deslizador 🌙','7f3f8207a99795ee79be3319d29b75b5'],['Kit 4','Globo terráqueo de 12 gajos 🌐','9d58720803af7a43459c46daded19ce3','png'],['BONUS','Juego de mesa "Vuelta al Mundo" 🎲','5e53fa540ac916050880f4db97837a9b']];
-document.getElementById('flip').innerHTML=F.map(f=>`<div class="fp"><img loading="lazy" src="${I(f[2],700,f[3])}" alt="${f[1]}" width="700" height="933"><small>${f[0]}</small><p>${f[1]}</p></div>`).join('');
+document.getElementById('flip').innerHTML=F.map((f,j)=>`<div class="fp"><img data-j="${j}" loading="lazy" src="${I(f[2],700,f[3])}" alt="${f[1]}" width="700" height="933"><small>${f[0]}</small><p>${f[1]}</p></div>`).join('');
+{const FL=F.map(f=>[f[2],f[1].replace(/\s\S+$/,''),f[3],f[0]]);document.getElementById('flip').addEventListener('click',e=>{const im=e.target.closest('img[data-j]');if(im)openLB(FL,+im.dataset.j)})}
 // sticky
 const st=document.getElementById('sticky');addEventListener('scroll',()=>st.classList.toggle('show',scrollY>600&&scrollY<document.body.scrollHeight-innerHeight-500),{passive:true});
 }
