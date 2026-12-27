@@ -147,6 +147,27 @@ footer a{color:#cbd3e6}
 .sticky.show{transform:none}
 .sticky div{color:#fff;font-size:13px;line-height:1.2;flex:1}.sticky div b{color:var(--gold);font-size:18px}
 .sticky a{background:var(--gold);color:var(--navy);font-weight:800;text-decoration:none;border:2px solid #000;border-radius:10px;padding:11px 16px;white-space:nowrap}
+.sp-sub{text-align:center;max-width:600px;margin:10px auto 0;color:#5b5047;font-size:16px}
+.sp-flags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px auto 0;max-width:760px}
+.sp-flags span{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid #e8dcc7;border-radius:99px;padding:6px 13px 6px 8px;font-weight:700;font-size:14px}
+.sp-flags img,.sp-card header p img{border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.sp-card{position:relative;background:#fff;border:1.5px solid #eadfcd;border-radius:18px;padding:18px;box-shadow:0 10px 28px -14px rgba(14,26,51,.35);display:flex;flex-direction:column;gap:12px}
+.sp-top{border:2.5px solid var(--gold);box-shadow:0 14px 34px -14px rgba(245,183,0,.65)}
+.sp-tag{position:absolute;top:-12px;right:16px;background:var(--navy);color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
+.sp-card header{display:flex;align-items:center;gap:12px}
+.sp-card .av{width:46px;height:46px;border-radius:50%;color:#fff;display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-size:21px;flex:none}
+.sp-card h4{font-family:Fraunces,Georgia,serif;font-size:20px;line-height:1.1}
+.sp-card header p{display:flex;align-items:center;gap:6px;font-size:14px;color:#6b6157;font-weight:600;margin-top:3px}
+.sp-ok{align-self:flex-start;background:#e9f7ef;color:#167a43;font-weight:800;font-size:12.5px;padding:4px 10px;border-radius:99px}
+.sp-items{display:flex;gap:8px;background:var(--cream);border-radius:12px;padding:10px;min-height:92px;align-items:center}
+.sp-items img{flex:0 1 72px;min-width:0;width:72px;aspect-ratio:1;height:auto;object-fit:cover;border-radius:8px;box-shadow:0 4px 10px -4px rgba(0,0,0,.35);background:#fff}
+.sp-what{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.35}
+.sp-note{text-align:center;font-size:13.5px;color:#6b6157;margin-top:22px;font-weight:600}
+@media(max-width:860px){.sp-grid{grid-template-columns:1fr 1fr}}
+.sp-inc{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:#3d342c}.sp-inc span:before{content:"✓ ";color:var(--green)}
+@media(max-width:560px){.sp-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:26px -18px 0;padding:14px 18px 10px;scrollbar-width:none}.sp-grid::-webkit-scrollbar{display:none}.sp-card{flex:0 0 84%;scroll-snap-align:center}.sp-swipe{display:block!important}}
+.sp-swipe{display:none;text-align:center;font-size:13px;font-weight:700;color:#8a7d70;margin-top:6px}
 </style>
 </head>
 <body>
@@ -229,6 +250,52 @@ footer a{color:#cbd3e6}
    <div class="step"><b class="n">5</b><div><h4>Revisa</h4><p>La guía para el adulto trae las respuestas, para corregir en minutos.</p></div></div>
   </div>
   <div class="photo"><img loading="lazy" src="https://wsrv.nl/?url=hcwzvqjalkkqyrrnessw.supabase.co/storage/v1/object/public/criativos/2026-12-26/288d23a85f4b877d5fd26174fbfef99d-0.jpg&w=1100&output=webp&q=78" alt="Mesa con proyectos de geografía de papel"><span>Imagen ilustrativa ✂️</span></div>
+ </div>
+</section>
+
+<section class="paper sp" id="compras">
+ <div class="w">
+  <p class="eyebrow center" style="color:#b8860b">Clientes reales</p>
+  <h2 class="center">Mira quiénes ya tienen <span class="mark">GeoCrea</span></h2>
+  <p class="sp-sub">Familias y docentes de <b>6 países</b> ya eligieron GeoCrea para que sus niños aprendan geografía con las manos, y no con otra hoja para colorear. Varios se llevaron también los packs extra.</p>
+  <div class="sp-flags">
+   <span><img src="/sp/mx.webp" alt="" width="28" height="21">México</span><span><img src="/sp/ar.webp" alt="" width="28" height="21">Argentina</span><span><img src="/sp/cl.webp" alt="" width="28" height="21">Chile</span><span><img src="/sp/cr.webp" alt="" width="28" height="21">Costa Rica</span><span><img src="/sp/gt.webp" alt="" width="28" height="21">Guatemala</span><span><img src="/sp/es.webp" alt="" width="28" height="21">España</span>
+  </div>
+  <div class="sp-grid">
+   <article class="sp-card sp-top"><div class="sp-tag">Se llevó todo</div>
+    <header><b class="av" style="background:#d9342b">R</b><div><h4>Romina</h4><p><img src="/sp/ar.webp" alt="" width="20" height="15">Argentina</p></div></header>
+    <div class="sp-ok">✓ Compra verificada</div>
+    <div class="sp-items"><img loading="lazy" src="/sp/main.webp" alt="GeoCrea"><img loading="lazy" src="/sp/k58.webp" alt="Kits 5 a 8"><img loading="lazy" src="/sp/k912.webp" alt="Kits 9 a 12"><img loading="lazy" src="/sp/band.webp" alt="Banderas del Mundo"></div>
+    <p class="sp-what">GeoCrea + Kits 5 a 8 + Kits 9 a 12 + Banderas del Mundo</p></article>
+   <article class="sp-card">
+    <header><b class="av" style="background:#1f9d55">D</b><div><h4>David</h4><p><img src="/sp/cr.webp" alt="" width="20" height="15">Costa Rica</p></div></header>
+    <div class="sp-ok">✓ Compra verificada</div>
+    <div class="sp-items"><img loading="lazy" src="/sp/main.webp" alt="GeoCrea"><img loading="lazy" src="/sp/k58.webp" alt="Kits 5 a 8"><img loading="lazy" src="/sp/band.webp" alt="Banderas del Mundo"></div>
+    <p class="sp-what">GeoCrea + Kits 5 a 8 + Banderas del Mundo</p></article>
+   <article class="sp-card">
+    <header><b class="av" style="background:#ee7b2a">A</b><div><h4>Alejandro</h4><p><img src="/sp/mx.webp" alt="" width="20" height="15">México</p></div></header>
+    <div class="sp-ok">✓ Compra verificada</div>
+    <div class="sp-items"><img loading="lazy" src="/sp/main.webp" alt="GeoCrea"><img loading="lazy" src="/sp/k58.webp" alt="Kits 5 a 8"></div>
+    <p class="sp-what">GeoCrea + Kits 5 a 8</p></article>
+   <article class="sp-card">
+    <header><b class="av" style="background:#2563eb">T</b><div><h4>Tamara</h4><p><img src="/sp/cl.webp" alt="" width="20" height="15">Chile</p></div></header>
+    <div class="sp-ok">✓ Compra verificada</div>
+    <div class="sp-items"><img loading="lazy" src="/sp/main.webp" alt="GeoCrea"><div class="sp-inc"><span>4 kits · 27 proyectos</span><span>Juego Vuelta al Mundo</span><span>Mapamundi Gigante</span></div></div>
+    <p class="sp-what">GeoCrea · 4 kits + 2 bonus</p></article>
+   <article class="sp-card">
+    <header><b class="av" style="background:#7c3aed">P</b><div><h4>Pili</h4><p><img src="/sp/es.webp" alt="" width="20" height="15">España</p></div></header>
+    <div class="sp-ok">✓ Compra verificada</div>
+    <div class="sp-items"><img loading="lazy" src="/sp/main.webp" alt="GeoCrea"><div class="sp-inc"><span>4 kits · 27 proyectos</span><span>Juego Vuelta al Mundo</span><span>Mapamundi Gigante</span></div></div>
+    <p class="sp-what">GeoCrea · 4 kits + 2 bonus</p></article>
+   <article class="sp-card">
+    <header><b class="av" style="background:#0e7490">L</b><div><h4>Lisly</h4><p><img src="/sp/gt.webp" alt="" width="20" height="15">Guatemala</p></div></header>
+    <div class="sp-ok">✓ Compra verificada</div>
+    <div class="sp-items"><img loading="lazy" src="/sp/main.webp" alt="GeoCrea"><div class="sp-inc"><span>4 kits · 27 proyectos</span><span>Juego Vuelta al Mundo</span><span>Mapamundi Gigante</span></div></div>
+    <p class="sp-what">GeoCrea · 4 kits + 2 bonus</p></article>
+  </div>
+  <p class="sp-swipe">Desliza para ver más →</p>
+  <a class="btn cta" href="#oferta">QUIERO UNIRME · LOS 4 KITS POR <span class="pr">US$ 7,90</span> →</a>
+  <p class="sp-note">🔒 Pagos procesados por Hotmart · Compras reales y aprobadas · Por privacidad, solo mostramos el nombre y el país</p>
  </div>
 </section>
 
