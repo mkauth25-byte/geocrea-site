@@ -115,6 +115,7 @@ h2{font-size:clamp(28px,4.6vw,42px);text-align:center;margin-bottom:12px}
 .cmp .knob{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--gold);border:3px solid #000;display:grid;place-items:center;font-weight:900}
 .cmp .lb{position:absolute;top:12px;padding:5px 12px;border-radius:99px;font-size:13px;font-weight:800}
 .cmp .l1{left:12px;background:var(--navy);color:#fff}.cmp .l2{right:12px;background:var(--orange);color:#fff}
+h3.ct{text-align:center;margin:26px 0 10px;font-size:20px}h3.ct:first-child{margin-top:6px}
 input.rng{width:100%;max-width:620px;display:block;margin:14px auto 0;accent-color:var(--navy)}
 /* flip */
 .flip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px}
@@ -228,15 +229,8 @@ footer a{color:#cbd3e6}
  <div class="w">
   <h2>De la impresora… <span class="mark">a esto.</span></h2>
   <p class="lead">Desliza: a la izquierda, la hoja que imprimes. A la derecha, lo que arman los niños.</p>
-  <div class="chips" id="chips"></div>
-  <div class="cmp" id="cmp">
-   <img class="after" id="cA" loading="lazy" decoding="async" alt="Proyecto armado">
-   <img class="before" id="cB" loading="lazy" decoding="async" alt="Hoja para imprimir">
-   <div class="bar" id="cBar"></div><div class="knob" id="cK">⇆</div>
-   <span class="lb l1">La hoja impresa</span><span class="lb l2">Ya armado ✂️</span>
-  </div>
-  <input class="rng" id="rng" type="range" min="0" max="100" value="50" aria-label="Comparar">
-  <p class="center" style="font-size:13px;opacity:.6;margin-top:8px">Foto ilustrativa del proyecto armado.</p>
+  <div id="cmps"></div>
+  <p class="center" style="font-size:13px;opacity:.6;margin-top:8px">Fotos ilustrativas de los proyectos armados.</p>
  </div>
 </section>
 
@@ -381,22 +375,18 @@ document.getElementById('folv').addEventListener('click',()=>{openLB([].concat(.
 g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=b.dataset.g;
  if(w==='kits'){setK(0);go(document.getElementById('tabs').closest('section'))}
  else if(w==='bonus'){const i=K.findIndex(k=>k.bn);if(i>=0)setK(i);go(document.getElementById('tabs').closest('section'))}
- else go(document.getElementById('cmp').closest('section'))})}
+ else go(document.getElementById('cmps').closest('section'))})}
 
 kits.addEventListener('click',e=>{const v=e.target.closest('.kv');if(!v)return;const k=K[+v.closest('.kit').dataset.i];openLB([[k.img,'Portada',undefined,k.t,1]].concat(k.pg),0)});
 const big=im=>{let u=im.currentSrc||im.src;u=u.replace(/([?&])w=\d+/,'$1w=1400');return u};
 document.querySelectorAll('.hero .mock,.photo img,.offer .img').forEach(im=>{im.classList.add('zm');im.addEventListener('click',()=>openLB([[big(im),im.alt||'GeoCrea','', '',1]],0))});
 // slider
 const P=[['🌋 Volcán','756e3c342e42b180e35dddb500da2e2f','81bf60d4142454b479ab87f3a5dc9a0a','png'],['🧭 Triorama','6d6696d42820e8a7953b5f2828536428','61f64f11bbcdc333fe5474c9052e6164','jpg'],['🪐 Sistema solar','bcc31748adbb5e291b55d53a380d7341','67b81d6e05a43da2e4a0c937add420f4','jpg']];
-const chips=document.getElementById('chips'),cA=document.getElementById('cA'),cB=document.getElementById('cB');
-const setP=i=>{cB.src=I(P[i][1],900);cA.src=I(P[i][2],900,P[i][3]);chips.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',i===j))};
-P.forEach((p,i)=>chips.insertAdjacentHTML('beforeend',`<button class="chip" data-i="${i}">${p[0]}</button>`));
-chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setP(+b.dataset.i)});setP(0);
-const cmp=document.getElementById('cmp'),bar=document.getElementById('cBar'),kn=document.getElementById('cK'),rng=document.getElementById('rng');
-const setX=v=>{v=Math.max(0,Math.min(100,v));cB.style.clipPath=`inset(0 ${100-v}% 0 0)`;bar.style.left=v+'%';kn.style.left=v+'%';rng.value=v};
-rng.addEventListener('input',()=>setX(+rng.value));
-let drag=false;const mv=e=>{if(!drag)return;const r=cmp.getBoundingClientRect();setX((e.clientX-r.left)/r.width*100)};
-cmp.addEventListener('pointerdown',e=>{drag=true;mv(e)});addEventListener('pointerup',()=>drag=false);cmp.addEventListener('pointermove',mv);
+document.getElementById('cmps').innerHTML=P.map((p,i)=>`<h3 class="ct">${p[0]}</h3><div class="cmp" data-i="${i}"><img class="after" loading="lazy" decoding="async" alt="Proyecto armado" src="${I(p[2],900,p[3])}"><img class="before" loading="lazy" decoding="async" alt="Hoja para imprimir" src="${I(p[1],900)}"><div class="bar"></div><div class="knob">⇆</div><span class="lb l1">La hoja impresa</span><span class="lb l2">Ya armado ✂️</span></div><input class="rng" type="range" min="0" max="100" value="50" aria-label="Comparar">`).join('');
+document.querySelectorAll('#cmps .cmp').forEach(cmp=>{const cB=cmp.querySelector('.before'),bar=cmp.querySelector('.bar'),kn=cmp.querySelector('.knob'),rng=cmp.nextElementSibling;
+ const setX=v=>{v=Math.max(0,Math.min(100,v));cB.style.clipPath=`inset(0 ${100-v}% 0 0)`;bar.style.left=v+'%';kn.style.left=v+'%';rng.value=v};
+ rng.addEventListener('input',()=>setX(+rng.value));let drag=false;const mv=e=>{if(!drag)return;const r=cmp.getBoundingClientRect();setX((e.clientX-r.left)/r.width*100)};
+ cmp.addEventListener('pointerdown',e=>{drag=true;mv(e)});addEventListener('pointerup',()=>drag=false);cmp.addEventListener('pointermove',mv)});
 // flip pages
 const F=[['Kit 1','Arma un mapa del tesoro con solapas 🏴‍☠️','fa8a303b4eaf3a1b793d1425845b922e'],['Kit 1','Rueda de los husos horarios 🕒','6f63e9b9800963b543dbfd36f493694d'],['Kit 2','Pega los continentes en su lugar 🌎','9589f8d07e2f708253ae44a27344ddee'],['Kit 2','Rueda giratoria de los océanos 🐋','84b675b2cbe32cbfeeabb21461975bc6'],['Kit 3','Las capas de la Tierra en pop-up 🌍','58fc942ef090c709fd1bf1a5518b89ff'],['Kit 3','Diorama: ¿qué hay dentro del volcán? 🌋','c114425a285dae1d5491c85238076475'],['Kit 4','Fases de la Luna con deslizador 🌙','7f3f8207a99795ee79be3319d29b75b5'],['Kit 4','Globo terráqueo de 12 gajos 🌐','9d58720803af7a43459c46daded19ce3','png'],['BONUS 1','Juego de mesa "Vuelta al Mundo" 🎲','5e53fa540ac916050880f4db97837a9b'],['BONUS 2','Mapamundi gigante de más de 1 metro 🗺️','/b2/card.webp'],['BONUS 3','Pasaporte del Explorador con sellos ✈️','/b3/america.webp'],['BONUS 4','Cuaderno de Retos: sopas y laberintos 🧩','/b4/sopa-mapas.webp']];
 document.getElementById('flip').innerHTML=F.map((f,j)=>`<div class="fp"><img data-j="${j}" loading="lazy" src="${I(f[2],700,f[3])}" alt="${f[1]}" width="700" height="933"><small>${f[0]}</small><p>${f[1]}</p></div>`).join('');
