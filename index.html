@@ -147,6 +147,14 @@ footer a{color:#cbd3e6}
 .sticky.show{transform:none}
 .sticky div{color:#fff;font-size:13px;line-height:1.2;flex:1}.sticky div b{color:var(--gold);font-size:18px}
 .sticky a{background:var(--gold);color:var(--navy);font-weight:800;text-decoration:none;border:2px solid #000;border-radius:10px;padding:11px 16px;white-space:nowrap}
+.pay{margin:14px auto 0;max-width:520px;text-align:center}
+.pay .pt{font-size:13px;font-weight:700;opacity:.85;margin-bottom:8px}
+.pay .pl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.pay .pc{display:inline-flex;align-items:center;gap:5px;background:#fff;color:#1b2340;border:1px solid #dfe3ee;border-radius:8px;padding:5px 9px;font:700 12px/1 Nunito,system-ui,sans-serif;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.pay .pc img{height:16px;width:auto;display:block}
+.pay .pc.loc{background:#eaf7ef;border-color:#9fd8b4;color:#11653a}
+.pay .pn{font-size:12px;opacity:.75;margin-top:8px}
+.pay.mini{margin-top:10px}.pay.mini .pt{font-size:12px}
 </style>
 </head>
 <body>
@@ -159,6 +167,7 @@ footer a{color:#cbd3e6}
   <img class="mock" fetchpriority="high" decoding="async" src="https://wsrv.nl/?url=hcwzvqjalkkqyrrnessw.supabase.co/storage/v1/object/public/criativos/2026-12-26/03d1b4d3f30d28f6847a777620a26be3-0.jpg&output=webp&q=78&w=900" srcset="https://wsrv.nl/?url=hcwzvqjalkkqyrrnessw.supabase.co/storage/v1/object/public/criativos/2026-12-26/03d1b4d3f30d28f6847a777620a26be3-0.jpg&output=webp&q=78&w=600 600w, https://wsrv.nl/?url=hcwzvqjalkkqyrrnessw.supabase.co/storage/v1/object/public/criativos/2026-12-26/03d1b4d3f30d28f6847a777620a26be3-0.jpg&output=webp&q=78&w=900 900w, https://wsrv.nl/?url=hcwzvqjalkkqyrrnessw.supabase.co/storage/v1/object/public/criativos/2026-12-26/03d1b4d3f30d28f6847a777620a26be3-0.jpg&output=webp&q=78&w=1200 1200w" sizes="(max-width:680px) 92vw, 640px" alt="Kits GeoCrea para imprimir" width="1200" height="900">
   <p class="sub">4 kits de geografía para imprimir, con trioramas, pop-ups, ruedas y modelos 3D. Imprime, recorta, dobla… y el mundo sale del papel.</p>
   <a class="btn cta" href="#oferta">QUIERO LOS 4 KITS · <span class="pr">US$ 6,90</span> →</a>
+  <div class="pay mini" data-pay></div>
   <div class="checks"><span>Pago único</span><span>Acceso inmediato</span><span>Garantía de 7 días</span></div>
   <div class="stats">
    <div class="stat"><b>4</b><span>kits, de los mapas al espacio</span></div>
@@ -255,6 +264,7 @@ footer a{color:#cbd3e6}
     <div class="price"><s>De <span class="an">US$ 27</span></s><b class="pr">US$ 6,90</b><small>pago único · es tuyo para siempre</small></div>
     <a class="btn cta" href="#oferta">QUIERO LOS 4 KITS →</a>
     <p class="secure">🔒 Descarga inmediata · Pago seguro</p>
+    <div class="pay" data-pay></div>
    </div>
   </div>
  </div>
@@ -364,5 +374,21 @@ const st=document.getElementById('sticky');addEventListener('scroll',()=>st.clas
 }
 </script>
 <script>(function(){try{var id=(window.CONFIG||{}).CLARITY;if(!id||localStorage.getItem('gc_dono'))return;function go(){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",id);}if(document.readyState==='complete')setTimeout(go,2500);else addEventListener('load',function(){setTimeout(go,2500)});}catch(e){}})();</script>
+<script>(function(){
+var I='https://cdn.jsdelivr.net/npm/simple-icons@13/icons/';
+var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+var M={'America/Bogota':'CO','America/Santiago':'CL','America/Punta_Arenas':'CL','America/Lima':'PE','America/Guayaquil':'EC','America/Asuncion':'PY','America/Montevideo':'UY','America/Guatemala':'GT','America/Costa_Rica':'CR','America/Panama':'PA','America/El_Salvador':'SV','America/Tegucigalpa':'HN','America/Managua':'NI','America/Santo_Domingo':'DO','America/La_Paz':'BO','Europe/Madrid':'ES','Atlantic/Canary':'ES'};
+var c=M[tz]||'';if(/^America\/Argentina\//.test(tz)||tz==='America/Buenos_Aires')c='AR';
+if(/^America\/(Mexico_City|Monterrey|Cancun|Merida|Chihuahua|Tijuana|Hermosillo|Mazatlan|Matamoros|Ojinaga|Bahia_Banderas|Ciudad_Juarez)$/.test(tz))c='MX';
+var N={AR:'🇦🇷 Argentina',MX:'🇲🇽 México',CO:'🇨🇴 Colombia',CL:'🇨🇱 Chile',PE:'🇵🇪 Perú',EC:'🇪🇨 Ecuador',PY:'🇵🇾 Paraguay',UY:'🇺🇾 Uruguay',GT:'🇬🇹 Guatemala',CR:'🇨🇷 Costa Rica',PA:'🇵🇦 Panamá'};
+var L={AR:[['Mercado Pago','mercadopago']],MX:[['OXXO'],['SPEI'],['Mercado Pago','mercadopago']],CO:[['PSE'],['Nequi']]};
+var B=[['Visa','visa'],['Mastercard','mastercard'],['Amex','americanexpress'],['PayPal','paypal'],['Apple Pay','applepay'],['Google Pay','googlepay']];
+function chip(x,loc){return '<span class="pc'+(loc?' loc':'')+'">'+(x[1]?'<img src="'+I+x[1]+'.svg" alt="" loading="lazy" onerror="this.remove()">':'')+x[0]+'</span>'}
+var loc=L[c]||[];
+var t=N[c]?('Paga como prefieras desde '+N[c]+':'):'Paga como prefieras:';
+var note=c==='AR'?'En Argentina, con <b>Mercado Pago en pesos</b> es lo más fácil. Con tarjeta, tu banco puede sumar impuestos por compra al exterior.':(c==='MX'?'Paga en pesos mexicanos, también en efectivo en OXXO.':'');
+var html='<div class="pt">'+t+'</div><div class="pl">'+loc.map(function(x){return chip(x,1)}).join('')+B.map(function(x){return chip(x,0)}).join('')+'</div>';
+document.querySelectorAll('[data-pay]').forEach(function(el){el.innerHTML=html+(el.classList.contains('mini')||!note?'':'<div class="pn">'+note+'</div>')});
+})();</script>
 </body>
 </html>
