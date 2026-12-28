@@ -197,7 +197,7 @@ footer a{color:#cbd3e6}
  <div class="w center">
   <h2>Así es el material <span class="mark">por dentro</span></h2>
   <p class="lead">Mira cómo son las páginas que vas a imprimir: portadas, proyectos e instrucciones paso a paso.</p>
-  <div class="vid" id="folv"><video autoplay muted loop playsinline preload="metadata" poster="/m/folheado.jpg" aria-label="Hojeando las páginas de los kits GeoCrea"><source src="/m/folheado.mp4" type="video/mp4"></video><span class="tag">● PÁGINAS REALES</span></div>
+  <div class="vid" id="folv"><video muted loop playsinline preload="none" poster="/m/folheado.jpg" width="960" height="680" aria-label="Hojeando las páginas de los kits GeoCrea" data-src="/m/folheado.mp4?v=2"></video><span class="tag">● PÁGINAS REALES</span></div>
   <div class="gl">
    <button data-g="kits">🗺️ Los 4 kits<small>página por página</small></button>
    <button data-g="bonus">🎁 Los 4 bonus<small>toca para ver</small></button>
@@ -396,6 +396,9 @@ tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)setK(+b.
 kits.addEventListener('click',e=>{const p=e.target.closest('.pstrip button');if(p){openLB(K[+p.dataset.k].pg,+p.dataset.j);return}const n=e.target.closest('.knav button');if(n){const cur=+n.closest('.kit').dataset.i;setK(cur+ +n.dataset.d);kits.scrollIntoView({behavior:'smooth',block:'start'})}});
 let ktx=0;kits.addEventListener('touchstart',e=>{if(e.target.closest('.pstrip'))return;ktx=e.touches[0].clientX},{passive:true});kits.addEventListener('touchend',e=>{if(e.target.closest('.pstrip')||!ktx)return;const d=e.changedTouches[0].clientX-ktx;ktx=0;if(Math.abs(d)>60){const cur=+kits.querySelector('.kit.on').dataset.i;setK(cur+(d<0?1:-1))}});
 window.__openLB=openLB;
+{const v=document.querySelector('#folv video');const go=()=>{if(v.src)return;v.src=v.dataset.src;v.play().catch(()=>{})};
+if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){go();o.disconnect()}},{rootMargin:'300px'});o.observe(v)}else go()}
+
 {const g=document.querySelector('.fol .gl');const go=el=>el&&el.scrollIntoView({behavior:'smooth',block:'start'});
 document.getElementById('folv').addEventListener('click',()=>{openLB([].concat(...K.filter(k=>!k.bn).map(k=>k.pg.map(p=>[p[0],p[1],p[2],k.n]))),0)});
 g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=b.dataset.g;
