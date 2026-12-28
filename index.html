@@ -94,6 +94,15 @@ h2{font-size:clamp(28px,4.6vw,42px);text-align:center;margin-bottom:12px}
 .lbox .x{position:absolute;top:12px;right:14px;background:var(--gold);border:2px solid #000;border-radius:50%;width:42px;height:42px;font-size:22px;font-weight:900;cursor:pointer}
 .lbox .ar{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);color:#fff;border:0;width:44px;height:64px;font-size:28px;cursor:pointer;border-radius:10px}
 .lbox .ar.l{left:6px}.lbox .ar.r{right:6px}
+.lbox.one .ar{display:none}.lbox.nowm .wm{display:none}.lbox.nowm .fr{max-width:min(900px,96vw)}.lbox.nowm img{max-width:96vw}
+.fol{background:#f3ece0;padding:34px 0 30px}.fol h2{margin-bottom:6px}.fol .lead{margin-bottom:14px}
+.fol .vid{position:relative;max-width:760px;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:0 14px 34px rgba(14,26,51,.25);background:#e8dcc4;aspect-ratio:960/680;cursor:pointer}
+.fol video{display:block;width:100%;height:100%;object-fit:cover}
+.fol .tag{position:absolute;left:12px;top:12px;background:#e23b3b;color:#fff;font-weight:800;font-size:12px;border-radius:99px;padding:4px 10px;letter-spacing:.04em}
+.fol .gl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:760px;margin:14px auto 0}
+.fol .gl button{border:0;border-radius:12px;padding:10px 6px;font-weight:800;font-size:14px;background:#0e1a33;color:#fff;cursor:pointer}
+.fol .gl button small{display:block;font-weight:600;font-size:11px;opacity:.75}
+.zm{cursor:zoom-in}.kit .kv{cursor:zoom-in}.kit .kv:after{content:'🔍';position:absolute;right:10px;top:10px;background:rgba(14,26,51,.85);border-radius:99px;width:34px;height:34px;display:grid;place-items:center;font-size:16px;pointer-events:none}
 .fp img{cursor:zoom-in}
 /* slider */
 .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 16px}
@@ -174,6 +183,19 @@ footer a{color:#cbd3e6}
    <div class="stat"><b>27</b><span>proyectos para armar</span></div>
    <div class="stat"><b>1 m</b><span>mapamundi gigante de regalo</span></div>
    <div class="stat"><b>64</b><span>páginas listas para imprimir</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="fol">
+ <div class="w center">
+  <h2>Así es el material <span class="mark">por dentro</span></h2>
+  <p class="lead">Mira cómo son las páginas que vas a imprimir: portadas, proyectos e instrucciones paso a paso.</p>
+  <div class="vid" id="folv"><video autoplay muted loop playsinline preload="metadata" poster="/m/folheado.jpg" aria-label="Hojeando las páginas de los kits GeoCrea"><source src="/m/folheado.mp4" type="video/mp4"></video><span class="tag">● PÁGINAS REALES</span></div>
+  <div class="gl">
+   <button data-g="kits">🗺️ Los 4 kits<small>página por página</small></button>
+   <button data-g="bonus">🎁 Los 4 bonus<small>toca para ver</small></button>
+   <button data-g="armado">✂️ Ya armado<small>antes y después</small></button>
   </div>
  </div>
 </section>
@@ -339,7 +361,7 @@ const K=[
  {n:'Bonus 4',t:'Cuaderno de Retos del Explorador',s:'Retos',bn:1,cn:'<b>11</b> retos · <b>soluciones</b>',img:'/b4/portada.webp',pr:0,tag:'Repasan los 4 kits con juegos de lápiz y papel.',li:['4 sopas de letras, una por kit','2 páginas de "Adivina la palabra"','Verdadero o falso y Une con una línea','Ordena los planetas','2 laberintos ilustrados','Todas las soluciones al final'],to:'Mapas, continentes y océanos, interior de la Tierra y espacio.',id:'tareas, tiempo libre o un repaso rápido antes del examen.',pg:[['/b4/portada.webp','Portada'],['/b4/sopa-mapas.webp','Sopa de letras'],['/b4/sopa-continentes.webp','Sopa de letras'],['/b4/adivina.webp','Adivina la palabra'],['/b4/vf.webp','Verdadero o falso'],['/b4/une.webp','Une con una línea'],['/b4/planetas.webp','Ordena los planetas'],['/b4/laberinto-tesoro.webp','Laberinto'],['/b4/laberinto-luna.webp','Laberinto'],['/b4/soluciones.webp','Soluciones']]}];
 const tabs=document.getElementById('tabs'),kits=document.getElementById('kits');
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbt=document.getElementById('lbt');let LS=[],LI=0;
-const showLB=()=>{const p=LS[LI];lbi.src=I(p[0],700,p[2]);lbt.textContent=p[3]+' · '+p[1]+'  ('+(LI+1)+'/'+LS.length+')'};
+const showLB=()=>{const p=LS[LI],u=/^https?:/.test(p[0]);lbi.src=u?p[0]:I(p[0],p[4]?1200:700,p[2]);lb.classList.toggle('nowm',!!p[4]);lb.classList.toggle('one',LS.length<2);lbt.textContent=(p[3]?p[3]+' · ':'')+p[1]+(LS.length>1?'  ('+(LI+1)+'/'+LS.length+')':'')};
 const openLB=(list,i)=>{LS=list;LI=i;showLB();lb.classList.add('on')};
 document.getElementById('lbx').onclick=()=>lb.classList.remove('on');lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on')});
 document.getElementById('lbl').onclick=()=>{LI=(LI-1+LS.length)%LS.length;showLB()};document.getElementById('lbr').onclick=()=>{LI=(LI+1)%LS.length;showLB()};
@@ -354,6 +376,16 @@ tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)setK(+b.
 kits.addEventListener('click',e=>{const p=e.target.closest('.pstrip button');if(p){openLB(K[+p.dataset.k].pg,+p.dataset.j);return}const n=e.target.closest('.knav button');if(n){const cur=+n.closest('.kit').dataset.i;setK(cur+ +n.dataset.d);kits.scrollIntoView({behavior:'smooth',block:'start'})}});
 let ktx=0;kits.addEventListener('touchstart',e=>{if(e.target.closest('.pstrip'))return;ktx=e.touches[0].clientX},{passive:true});kits.addEventListener('touchend',e=>{if(e.target.closest('.pstrip')||!ktx)return;const d=e.changedTouches[0].clientX-ktx;ktx=0;if(Math.abs(d)>60){const cur=+kits.querySelector('.kit.on').dataset.i;setK(cur+(d<0?1:-1))}});
 window.__openLB=openLB;
+{const g=document.querySelector('.fol .gl');const go=el=>el&&el.scrollIntoView({behavior:'smooth',block:'start'});
+document.getElementById('folv').addEventListener('click',()=>{openLB([].concat(...K.filter(k=>!k.bn).map(k=>k.pg.map(p=>[p[0],p[1],p[2],k.n]))),0)});
+g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=b.dataset.g;
+ if(w==='kits'){setK(0);go(document.getElementById('tabs').closest('section'))}
+ else if(w==='bonus'){const i=K.findIndex(k=>k.bn);if(i>=0)setK(i);go(document.getElementById('tabs').closest('section'))}
+ else go(document.getElementById('cmp').closest('section'))})}
+
+kits.addEventListener('click',e=>{const v=e.target.closest('.kv');if(!v)return;const k=K[+v.closest('.kit').dataset.i];openLB([[k.img,'Portada',undefined,k.t,1]].concat(k.pg),0)});
+const big=im=>{let u=im.currentSrc||im.src;u=u.replace(/([?&])w=\d+/,'$1w=1400');return u};
+document.querySelectorAll('.hero .mock,.photo img,.offer .img').forEach(im=>{im.classList.add('zm');im.addEventListener('click',()=>openLB([[big(im),im.alt||'GeoCrea','', '',1]],0))});
 // slider
 const P=[['🌋 Volcán','756e3c342e42b180e35dddb500da2e2f','81bf60d4142454b479ab87f3a5dc9a0a','png'],['🧭 Triorama','6d6696d42820e8a7953b5f2828536428','61f64f11bbcdc333fe5474c9052e6164','jpg'],['🪐 Sistema solar','bcc31748adbb5e291b55d53a380d7341','67b81d6e05a43da2e4a0c937add420f4','jpg']];
 const chips=document.getElementById('chips'),cA=document.getElementById('cA'),cB=document.getElementById('cB');
