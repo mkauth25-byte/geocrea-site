@@ -1,6 +1,6 @@
 # Pedido: foto do Kit 2 com cores fortes
 
-Status: pendente
+Status: pronto
 
 - **O que é:** foto do Kit 2 "Continentes y Océanos" na seção de kits da página GeoCrea (aba Kit 2 e foto grande do kit).
 - **Onde entra:** https://geocrea.novadigital.company (seção "Elige un kit").
@@ -19,3 +19,8 @@ Nenhum texto novo por cima da foto.
 
 ## Saída
 `assets/kit2-cores-fortes.jpg`
+
+## Entrega da agência (2026-12-28)
+Imagem gerada em 1600x1200, JPG abaixo de 500 KB, mesma cena e disposição da referência, continentes em cores fortes sobre oceano azul vivo, no padrão do Kit 1.
+Correção extra feita: os textos impressos nas folhas estavam em inglês na referência ("Oceans of the World", "Pacific Ocean" etc.) e foram passados para espanhol ("Océanos del Mundo", "Océano Pacífico", "Océano Atlántico", "Océano Índico"), para casar com o produto. Conferir se o material real do Kit 2 também está em espanhol; se estiver em inglês, avisar que refaço igual ao material.
+Aguardando aprovação do Anderson antes de aplicar na página.
