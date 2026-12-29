@@ -96,6 +96,18 @@ h2{font-size:clamp(28px,4.6vw,42px);text-align:center;margin-bottom:12px}
 .lbox .ar{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);color:#fff;border:0;width:44px;height:64px;font-size:28px;cursor:pointer;border-radius:10px}
 .lbox .ar.l{left:6px}.lbox .ar.r{right:6px}
 .lbox.one .ar{display:none}.lbox.nowm .wm{display:none}.lbox.nowm .fr{max-width:min(900px,96vw)}.lbox.nowm img{max-width:96vw}
+.oc{max-width:560px;margin:26px auto 0;background:#fff;color:var(--ink);border:3px solid #000;border-radius:20px;box-shadow:6px 6px 0 var(--gold);overflow:hidden;text-align:left}
+.oc .hd{background:var(--navy);color:#fff;text-align:center;font-weight:800;font-size:14px;padding:8px;letter-spacing:.05em}
+.oc .bd{padding:16px 16px 18px;display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center}
+.oc img{width:118px;height:auto;border-radius:10px;border:2px solid #000}
+.oc ul{list-style:none;margin:0;font-size:15px;line-height:1.35}
+.oc li{padding:2px 0}.oc li:before{content:"✓ ";color:var(--green);font-weight:900}
+.oc .pz{grid-column:1/-1;display:flex;align-items:baseline;justify-content:center;gap:10px;margin-top:2px}
+.oc .pz s{opacity:.55;font-size:16px}.oc .pz b{font-family:Fraunces,serif;font-size:40px;color:var(--navy);line-height:1}
+.oc .btn{grid-column:1/-1;margin:2px auto 0}
+.oc .mr{grid-column:1/-1;text-align:center;font-size:13px}
+.oc .mr a{color:var(--navy);font-weight:700}
+.lbox .lbcta{display:block;margin:12px auto 0;background:var(--gold);color:var(--navy);font-weight:800;font-size:16px;text-decoration:none;padding:12px 22px;border:3px solid #000;border-radius:12px;box-shadow:4px 4px 0 #000;text-align:center}
 .fol{background:#f3ece0;padding:34px 0 30px}.fol h2{margin-bottom:6px}.fol .lead{margin-bottom:14px}
 .fol .vid{position:relative;max-width:760px;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:0 14px 34px rgba(14,26,51,.25);background:#e8dcc4;aspect-ratio:960/680;cursor:pointer}
 .fol video{display:block;width:100%;height:100%;object-fit:cover}
@@ -203,24 +215,25 @@ footer a{color:#cbd3e6}
    <button data-g="bonus">🎁 Los 4 bonus<small>toca para ver</small></button>
    <button data-g="armado">✂️ Ya armado<small>antes y después</small></button>
   </div>
+  <div class="oc" id="oc">
+   <div class="hd">TODO ESTO POR UN PAGO ÚNICO</div>
+   <div class="bd">
+    <img loading="lazy" src="/oferta8.webp" alt="Colección GeoCrea: 8 kits + 4 bonus" width="1200" height="900">
+    <ul>
+     <li><b>8 kits</b> completos de geografía</li>
+     <li><b>+55 proyectos</b> para recortar y armar</li>
+     <li><b>4 bonus</b> de regalo</li>
+     <li>Imprime cuantas veces quieras</li>
+    </ul>
+    <div class="pz"><s>De <span class="an">US$ 27</span></s><b class="pr">US$ 9,90</b></div>
+    <a class="btn cta" href="#oferta">QUIERO LOS 8 KITS →</a>
+    <p class="mr">🔒 Acceso inmediato · Garantía de 7 días · <a href="#oferta">Ver todo lo que incluye ↓</a></p>
+   </div>
+  </div>
  </div>
 </section>
 
-<section class="proof">
- <div class="w center">
-  <div class="eyebrow pe">Compras reales</div>
-  <h2>Ya compraron GeoCrea <span class="mark">desde 8 países</span></h2>
-  <p class="lead">Desde Latinoamérica hasta Europa, ya están imprimiendo y armando los kits en casa y en el aula.</p>
-  <div class="pflags"><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/ar.svg" alt="" width="28" height="21" loading="lazy">Argentina</span><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/mx.svg" alt="" width="28" height="21" loading="lazy">México</span><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/co.svg" alt="" width="28" height="21" loading="lazy">Colombia</span><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/cl.svg" alt="" width="28" height="21" loading="lazy">Chile</span><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/cr.svg" alt="" width="28" height="21" loading="lazy">Costa Rica</span><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/gt.svg" alt="" width="28" height="21" loading="lazy">Guatemala</span><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/py.svg" alt="" width="28" height="21" loading="lazy">Paraguay</span><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/ad.svg" alt="" width="28" height="21" loading="lazy">Andorra</span></div>
-  <div class="ptrust">
-   <div><b>🔒 Pago 100% seguro</b><span>Procesado por Hotmart, con el medio de tu país</span></div>
-   <div><b>📩 Acceso al instante</b><span>Llega a tu email justo después del pago</span></div>
-   <div><b>💬 Soporte real por WhatsApp</b><span>Atención las 24 horas</span></div>
-   <div><b>✅ Garantía de 7 días</b><span>Si no te gusta, te devolvemos el 100%</span></div>
-  </div>
-  <p class="pnote">Países tomados de compras reales en Hotmart. No mostramos nombres ni datos de nuestros clientes.</p>
- </div>
-</section>
+
 
 <section>
  <div class="w">
@@ -275,6 +288,22 @@ footer a{color:#cbd3e6}
    <div class="step"><b class="n">5</b><div><h4>Revisa</h4><p>La guía para el adulto trae las respuestas, para corregir en minutos.</p></div></div>
   </div>
   <div class="photo"><img loading="lazy" src="https://wsrv.nl/?url=hcwzvqjalkkqyrrnessw.supabase.co/storage/v1/object/public/criativos/2026-12-26/288d23a85f4b877d5fd26174fbfef99d-0.jpg&w=1100&output=webp&q=78" alt="Mesa con proyectos de geografía de papel"><span>Imagen ilustrativa ✂️</span></div>
+ </div>
+</section>
+
+<section class="proof">
+ <div class="w center">
+  <div class="eyebrow pe">Compras reales</div>
+  <h2>Ya compraron GeoCrea <span class="mark">desde 8 países</span></h2>
+  <p class="lead">Desde Latinoamérica hasta Europa, ya están imprimiendo y armando los kits en casa y en el aula.</p>
+  <div class="pflags"><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/ar.svg" alt="" width="28" height="21" loading="lazy">Argentina</span><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/mx.svg" alt="" width="28" height="21" loading="lazy">México</span><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/co.svg" alt="" width="28" height="21" loading="lazy">Colombia</span><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/cl.svg" alt="" width="28" height="21" loading="lazy">Chile</span><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/cr.svg" alt="" width="28" height="21" loading="lazy">Costa Rica</span><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/gt.svg" alt="" width="28" height="21" loading="lazy">Guatemala</span><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/py.svg" alt="" width="28" height="21" loading="lazy">Paraguay</span><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/ad.svg" alt="" width="28" height="21" loading="lazy">Andorra</span></div>
+  <div class="ptrust">
+   <div><b>🔒 Pago 100% seguro</b><span>Procesado por Hotmart, con el medio de tu país</span></div>
+   <div><b>📩 Acceso al instante</b><span>Llega a tu email justo después del pago</span></div>
+   <div><b>💬 Soporte real por WhatsApp</b><span>Atención de 9 a 22 h</span></div>
+   <div><b>✅ Garantía de 7 días</b><span>Si no te gusta, te devolvemos el 100%</span></div>
+  </div>
+  <p class="pnote">Países tomados de compras reales en Hotmart. No mostramos nombres ni datos de nuestros clientes.</p>
  </div>
 </section>
 
@@ -346,7 +375,7 @@ footer a{color:#cbd3e6}
   <details><summary>¿Funciona en mi país?</summary><p>Sí. Es 100% digital y en español: lo compras y lo descargas desde cualquier país. Al pagar ves el precio en tu moneda cuando está disponible.</p></details>
   <details><summary>¿Puedo usarlo con todo mi salón?</summary><p>Sí. Puedes imprimir todas las copias que necesites para tus alumnos o tus hijos. Lo que no está permitido es revender o compartir los archivos con otras personas.</p></details>
   <details><summary>¿Y si quiero el reembolso?</summary><p>Tienes 7 días de garantía. Lo pides directo en Hotmart o nos escribes por WhatsApp, y te devolvemos el 100%.</p></details>
-  <details><summary>¿Cómo hablo con soporte?</summary><p>Por WhatsApp, atención las 24 horas: <a href="https://wa.me/5541996469214?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20GeoCrea" target="_blank" rel="noopener">escríbenos aquí</a>. O por email: <a href="mailto:suporte@novadigital.company">suporte@novadigital.company</a>.</p></details>
+  <details><summary>¿Cómo hablo con soporte?</summary><p>Por WhatsApp, atención de 9 a 22 h: <a href="https://wa.me/5541996469214?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20GeoCrea" target="_blank" rel="noopener">escríbenos aquí</a>. O por email: <a href="mailto:suporte@novadigital.company">suporte@novadigital.company</a>.</p></details>
  </div>
 </section>
 
@@ -359,8 +388,8 @@ footer a{color:#cbd3e6}
  </div>
 </section>
 
-<div class="lbox" id="lb"><button class="x" id="lbx" aria-label="Cerrar">×</button><button class="ar l" id="lbl" aria-label="Anterior">‹</button><div class="fr"><img id="lbi" alt=""><div class="wm">MUESTRA</div></div><p id="lbt"></p><button class="ar r" id="lbr" aria-label="Siguiente">›</button></div>
-<footer><div class="sup"><b>¿Dudas? Te ayudamos</b><a class="wa" href="https://wa.me/5541996469214?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20GeoCrea" target="_blank" rel="noopener">💬 WhatsApp de soporte</a><span>Atención las 24 horas</span><a class="ml" href="mailto:suporte@novadigital.company">✉️ suporte@novadigital.company</a></div><p>Pago seguro procesado por Hotmart · El cargo aparece a nombre de Hotmart · Garantía de 7 días con reembolso del 100%</p>GeoCrea · Material educativo digital para imprimir. Las fotos de proyectos armados son ilustrativas.<br>Este sitio no forma parte de Facebook ni de Meta Platforms, Inc.<br><a class="pl" href="/politicas/#reembolso">Reembolso</a> · <a class="pl" href="/politicas/#terminos">Términos</a> · <a class="pl" href="/politicas/#privacidad">Privacidad</a> · <a class="pl" href="/politicas/#contacto">Contacto</a></footer>
+<div class="lbox" id="lb"><button class="x" id="lbx" aria-label="Cerrar">×</button><button class="ar l" id="lbl" aria-label="Anterior">‹</button><div class="fr"><img id="lbi" alt=""><div class="wm">MUESTRA</div></div><p id="lbt"></p><a class="cta lbcta" href="#oferta">LO QUIERO · <span class="pr">US$ 9,90</span> →</a><button class="ar r" id="lbr" aria-label="Siguiente">›</button></div>
+<footer><div class="sup"><b>¿Dudas? Te ayudamos</b><a class="wa" href="https://wa.me/5541996469214?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20GeoCrea" target="_blank" rel="noopener">💬 WhatsApp de soporte</a><span>Atención de 9 a 22 h</span><a class="ml" href="mailto:suporte@novadigital.company">✉️ suporte@novadigital.company</a></div><p>Pago seguro procesado por Hotmart · El cargo aparece a nombre de Hotmart · Garantía de 7 días con reembolso del 100%</p>GeoCrea · Material educativo digital para imprimir. Las fotos de proyectos armados son ilustrativas.<br>Este sitio no forma parte de Facebook ni de Meta Platforms, Inc.<br><a class="pl" href="/politicas/#reembolso">Reembolso</a> · <a class="pl" href="/politicas/#terminos">Términos</a> · <a class="pl" href="/politicas/#privacidad">Privacidad</a> · <a class="pl" href="/politicas/#contacto">Contacto</a></footer>
 
 <div class="sticky" id="sticky"><div>GeoCrea · 8 kits + 4 bonus<br><b class="pr">US$ 9,90</b> <s class="an" style="opacity:.6">US$ 27</s></div><a class="cta" href="#oferta">QUIERO →</a></div>
 
