@@ -51,6 +51,16 @@ section{padding:56px 0}
 .rot{display:inline-block;transition:opacity .35s,transform .35s}
 .rot.out{opacity:0;transform:translateY(8px)}
 @media (prefers-reduced-motion:reduce){.mockw,.mockw:after,.mbadge{animation:none}}
+.sub2{font-size:18px!important;font-weight:600}
+.steps3{display:flex;align-items:center;justify-content:center;gap:6px;margin:14px auto 4px;flex-wrap:nowrap}
+.steps3 span{display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--navy2);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:9px 10px;font-size:13px;font-weight:800;min-width:84px;animation:stp 3.6s ease-in-out infinite}
+.steps3 span i{font-style:normal;font-size:24px;line-height:1}
+.steps3 span:nth-of-type(2){animation-delay:1.2s}.steps3 span:nth-of-type(3){animation-delay:2.4s}
+.steps3 b{color:var(--gold);font-size:18px}
+@keyframes stp{0%,100%{transform:scale(1);border-color:rgba(255,255,255,.15)}12%{transform:scale(1.08);border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,183,0,.25)}28%{transform:scale(1)}}
+.hero .btn.cta{animation:cpulse 2.4s ease-in-out infinite}
+@keyframes cpulse{0%,100%{box-shadow:5px 5px 0 #000}50%{box-shadow:5px 5px 0 #000,0 0 0 7px rgba(245,183,0,.28)}}
+@media (prefers-reduced-motion:reduce){.steps3 span,.hero .btn.cta{animation:none}}
 .hero p.sub{font-size:17px;opacity:.92;max-width:640px;margin:0 auto}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px}
 @media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
@@ -219,7 +229,8 @@ footer a{color:#cbd3e6}
   <div class="eyebrow">GeoCrea · Para casa y para el aula · 7 a 12 años</div>
   <h1>Los niños no colorean mapas. <span class="hl rot" id="rot">Construyen el mundo.</span></h1>
   <div class="mockw"><img class="mock" fetchpriority="high" decoding="async" src="/hero8-900.webp" srcset="/hero8-600.webp 600w, /hero8-900.webp 900w, /hero8-1200.webp 1200w" sizes="(max-width:680px) 92vw, 640px" alt="GeoCrea: 8 kits + 4 bonus para imprimir, recortar y armar" width="1200" height="900"></div>
-  <p class="sub">Para padres y profes: 8 kits de geografía para imprimir, con trioramas, pop-ups, ruedas y modelos 3D. Imprime, recorta, dobla… y el mundo sale del papel.</p>
+  <p class="sub sub2">8 kits de geografía para imprimir en casa o en el aula.</p>
+  <div class="steps3"><span><i>🖨️</i>Imprime</span><b>→</b><span><i>✂️</i>Recorta</span><b>→</b><span><i>🌍</i>Arma y aprende</span></div>
   <a class="btn cta" href="#oferta">QUIERO LOS 8 KITS · <span class="pr">US$ 9,90</span> →</a>
   <div class="checks"><span>Pago único</span><span>Acceso inmediato</span><span>Garantía de 7 días</span></div>
   <div class="stats">
