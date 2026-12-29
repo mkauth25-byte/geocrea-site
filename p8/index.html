@@ -41,6 +41,16 @@ section{padding:56px 0}
 .hero{padding:30px 0 50px}
 .hero h1{font-size:clamp(32px,6vw,54px);margin:10px 0 18px}
 .hero .mock{border-radius:18px;border:3px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.45);margin:8px auto 18px;width:100%;max-width:min(640px,100%)}
+.mockw{position:relative;max-width:min(640px,100%);margin:8px auto 18px;animation:flt 4.5s ease-in-out infinite}
+.mockw .mock{margin:0 auto}
+.mockw:after{content:"";position:absolute;inset:3px;border-radius:15px;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.38) 50%,transparent 60%);background-size:250% 100%;background-position:150% 0;animation:shn 4.5s ease-in-out 1s infinite}
+.mbadge{position:absolute;top:-12px;right:-6px;background:var(--gold);color:var(--navy);font-weight:900;font-size:13px;padding:7px 11px;border:2px solid #000;border-radius:999px;box-shadow:3px 3px 0 #000;transform:rotate(6deg);animation:pop 2.2s ease-in-out infinite}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes shn{0%{background-position:150% 0}35%,100%{background-position:-60% 0}}
+@keyframes pop{0%,100%{transform:rotate(6deg) scale(1)}50%{transform:rotate(6deg) scale(1.08)}}
+.rot{display:inline-block;transition:opacity .35s,transform .35s}
+.rot.out{opacity:0;transform:translateY(8px)}
+@media (prefers-reduced-motion:reduce){.mockw,.mockw:after,.mbadge{animation:none}}
 .hero p.sub{font-size:17px;opacity:.92;max-width:640px;margin:0 auto}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px}
 @media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
@@ -207,8 +217,8 @@ footer a{color:#cbd3e6}
 <section class="dark hero">
  <div class="w center">
   <div class="eyebrow">GeoCrea · Geografía · 7 a 12 años</div>
-  <h1>Tus alumnos no colorean mapas. <span class="hl">Construyen el mundo.</span></h1>
-  <img class="mock" fetchpriority="high" decoding="async" src="/hero8-900.webp" srcset="/hero8-600.webp 600w, /hero8-900.webp 900w, /hero8-1200.webp 1200w" sizes="(max-width:680px) 92vw, 640px" alt="GeoCrea: 8 kits + 4 bonus para imprimir, recortar y armar" width="1200" height="900">
+  <h1>Tus alumnos no colorean mapas. <span class="hl rot" id="rot">Construyen el mundo.</span></h1>
+  <div class="mockw"><img class="mock" fetchpriority="high" decoding="async" src="/hero8-900.webp" srcset="/hero8-600.webp 600w, /hero8-900.webp 900w, /hero8-1200.webp 1200w" sizes="(max-width:680px) 92vw, 640px" alt="GeoCrea: 8 kits + 4 bonus para imprimir, recortar y armar" width="1200" height="900"><span class="mbadge">8 KITS + 4 BONUS</span></div>
   <p class="sub">8 kits de geografía para imprimir, con trioramas, pop-ups, ruedas y modelos 3D. Imprime, recorta, dobla… y el mundo sale del papel.</p>
   <a class="btn cta" href="#oferta">QUIERO LOS 8 KITS · <span class="pr">US$ 9,90</span> →</a>
   <div class="checks"><span>Pago único</span><span>Acceso inmediato</span><span>Garantía de 7 días</span></div>
@@ -519,5 +529,6 @@ var note=c==='AR'?'En Argentina, con <b>Mercado Pago en pesos</b> es lo más fá
 var html='<div class="pt">'+t+'</div><div class="pl">'+loc.map(function(x){return chip(x,1)}).join('')+B.map(function(x){return chip(x,0)}).join('')+'</div>';
 document.querySelectorAll('[data-pay]').forEach(function(el){el.innerHTML=html+(el.classList.contains('mini')||!note?'':'<div class="pn">'+note+'</div>')});
 })();</script>
+<script>(function(){var e=document.getElementById('rot');if(!e||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var t=['Construyen el mundo.','Arman un volcán.','Crean el sistema solar.','Recorren América.'],i=0;setInterval(function(){e.classList.add('out');setTimeout(function(){i=(i+1)%t.length;e.textContent=t[i];e.classList.remove('out')},350)},2600)})();</script>
 </body>
 </html>
