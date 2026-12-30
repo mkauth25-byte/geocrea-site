@@ -350,7 +350,7 @@ footer a{color:#cbd3e6}
   <p class="lead">Da América Latina à Europa, famílias e professores já estão imprimindo e montando os kits em casa e na escola.</p>
   <div class="pflags"><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/ar.svg" alt="" width="28" height="21" loading="lazy">Argentina</span><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/mx.svg" alt="" width="28" height="21" loading="lazy">México</span><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/co.svg" alt="" width="28" height="21" loading="lazy">Colombia</span><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/cl.svg" alt="" width="28" height="21" loading="lazy">Chile</span><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/cr.svg" alt="" width="28" height="21" loading="lazy">Costa Rica</span><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/gt.svg" alt="" width="28" height="21" loading="lazy">Guatemala</span><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/py.svg" alt="" width="28" height="21" loading="lazy">Paraguay</span><span class="pf"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/ad.svg" alt="" width="28" height="21" loading="lazy">Andorra</span></div>
   <div class="ptrust">
-   <div><b>🔒 Pagamento 100% seguro</b><span>Processado pela Hotmart, com Pix, cartão ou boleto</span></div>
+   <div><b>🔒 Pagamento 100% seguro</b><span>Processado pela Hotmart, com Pix ou cartão</span></div>
    <div><b>📩 Acesso na hora</b><span>Chega no seu e-mail logo depois do pagamento</span></div>
    <div><b>💬 Suporte de verdade pelo WhatsApp</b><span>Atendimento das 9h às 22h</span></div>
    <div><b>✅ Garantia de 7 dias</b><span>Se não gostar, devolvemos 100%</span></div>
@@ -433,7 +433,7 @@ footer a{color:#cbd3e6}
   <details><summary>Dá para imprimir em preto e branco?</summary><p>Sim. As folhas são coloridas, mas ficam boas em preto e branco e as crianças podem pintar.</p></details>
   <details><summary>Quanto tempo leva cada projeto?</summary><p>Entre 30 e 45 minutos, perfeito para uma aula ou uma tarde em casa.</p></details>
   <details><summary>É uma assinatura?</summary><p>Não. Você paga uma vez só e é seu para sempre.</p></details>
-  <details><summary>Como posso pagar?</summary><p>Com Pix, cartão de crédito, boleto, PayPal ou Google Pay. O pagamento é processado pela Hotmart, uma plataforma segura, e na fatura do cartão a cobrança aparece no nome da Hotmart.</p></details>
+  <details><summary>Como posso pagar?</summary><p>Com Pix, cartão de crédito, PayPal ou Google Pay. O pagamento é processado pela Hotmart, uma plataforma segura, e na fatura do cartão a cobrança aparece no nome da Hotmart.</p></details>
   <details><summary>O material é em português?</summary><p>Sim. A versão Brasil é toda em português e 100% digital: você compra e baixa na hora.</p></details>
   <details><summary>Posso usar com a turma toda?</summary><p>Sim. Você pode imprimir quantas cópias precisar para seus alunos ou filhos. Só não é permitido revender ou compartilhar os arquivos com outras pessoas.</p></details>
   <details><summary>E se eu quiser o reembolso?</summary><p>Você tem 7 dias de garantia. Pede direto na Hotmart ou fala com a gente pelo WhatsApp, e devolvemos 100%.</p></details>
@@ -526,7 +526,7 @@ const st=document.getElementById('sticky');addEventListener('scroll',()=>st.clas
 <script>(function(){try{var id=(window.CONFIG||{}).CLARITY;if(!id||localStorage.getItem('gc_dono'))return;function go(){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",id);}if(document.readyState==='complete')setTimeout(go,2500);else addEventListener('load',function(){setTimeout(go,2500)});}catch(e){}})();</script>
 <script>(function(){
 var I='https://cdn.jsdelivr.net/npm/simple-icons@13/icons/';
-var L=[['Pix','pix']];var B=[['Visa','visa'],['Mastercard','mastercard'],['Elo'],['Boleto'],['PayPal','paypal'],['Google Pay','googlepay']];
+var L=[['Pix','pix']];var B=[['Visa','visa'],['Mastercard','mastercard'],['Elo'],['PayPal','paypal'],['Google Pay','googlepay']];
 function chip(x,loc){return '<span class="pc'+(loc?' loc':'')+'">'+(x[1]?'<img src="'+I+x[1]+'.svg" alt="" loading="lazy" onerror="this.remove()">':'')+x[0]+'</span>'}
 var note='No <b>Pix</b> a liberação é na hora. No cartão, dá para parcelar.';
 var html='<div class="pt">Pague como preferir:</div><div class="pl">'+L.map(function(x){return chip(x,1)}).join('')+B.map(function(x){return chip(x,0)}).join('')+'</div>';
