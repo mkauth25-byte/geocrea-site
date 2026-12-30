@@ -15,7 +15,9 @@ window.CONFIG={CHECKOUT_URL:"https://pay.hotmart.com/I109192982L?checkoutMode=10
 (function(){var q=location.search,o=false;try{if(/[?&]dono=1/.test(q))localStorage.setItem('gc_dono','1');if(/[?&]dono=0/.test(q))localStorage.removeItem('gc_dono');o=localStorage.getItem('gc_dono')==='1'}catch(e){}
 window.GC_DONO=o;if(o||!CONFIG.UTMIFY_PIXEL)return;
 window.pixelId=CONFIG.UTMIFY_PIXEL;var p=document.createElement('script');p.async=true;p.defer=true;p.src='https://cdn.utmify.com.br/scripts/pixel/pixel.js';document.head.appendChild(p);
-var u=document.createElement('script');u.async=true;u.defer=true;u.src='https://cdn.utmify.com.br/scripts/utms/latest.js';document.head.appendChild(u);})();
+var u=document.createElement('script');u.async=true;u.defer=true;u.src='https://cdn.utmify.com.br/scripts/utms/latest.js';document.head.appendChild(u);
+/* AdsTrackr só-visita: sem pixel, sem eventos pro Meta e sem mexer no link do checkout (isso fica com a UTMify) */
+var g=document.createElement('script');g.async=true;g.src='https://adstrackr.com.br/gibads.js';g.setAttribute('data-key','pk_3424710e742541aba0bf');g.setAttribute('data-meta-events','off');g.setAttribute('data-decorate','off');document.head.appendChild(g);})();
 </script>
 <style>
 :root{--navy:#0e1a33;--navy2:#16264a;--gold:#f5b700;--cream:#fbf6ea;--sand:#e6d8c2;--paper:#fffdf8;--ink:#1e1712;--red:#d9342b;--green:#1f9d55;--orange:#ee7b2a}
