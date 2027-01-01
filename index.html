@@ -225,9 +225,8 @@ footer a{color:#cbd3e6}
 <style>/* Versão B (teste 50/50): página enxuta, oferta logo depois do "por dentro" */
 html.vb body{display:flex;flex-direction:column}html.vb body>*{order:20}html.vb .xb{display:none!important}
 html.vb [data-ob="1"]{order:1}html.vb [data-ob="2"]{order:2}html.vb [data-ob="3"]{order:3}html.vb [data-ob="4"]{order:4}html.vb [data-ob="5"]{order:5}html.vb [data-ob="6"]{order:6}html.vb [data-ob="7"]{order:7}html.vb [data-ob="8"]{order:8}html.vb [data-ob="9"]{order:9}html.vb [data-ob="10"]{order:10}html.vb [data-ob="11"]{order:11}</style>
-<script>(function(){try{var q=new URLSearchParams(location.search).get('v'),v=(q==='a'||q==='b')?q:null;
-if(!v){try{v=localStorage.getItem('gc_v')}catch(e){}}if(v!=='a'&&v!=='b'){v=Math.random()<.5?'a':'b'}
-try{localStorage.setItem('gc_v',v)}catch(e){}window.GC_V=v;if(v==='b')document.documentElement.classList.add('vb')}catch(e){}})();</script>
+<script>(function(){try{/* 01/01 17h02: 100% na versão B (enxuta) até ~60 visitas; ?v=a mostra a antiga só pra conferência */
+var q=new URLSearchParams(location.search).get('v'),v=(q==='a')?'a':'b';window.GC_V=v;if(v==='b')document.documentElement.classList.add('vb')}catch(e){}})();</script>
 </head>
 <body>
 <div class="top" data-ob="1">📦 Descarga digital inmediata · Pago único · Imprime cuantas veces quieras</div>
