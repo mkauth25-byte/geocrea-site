@@ -222,11 +222,17 @@ footer a{color:#cbd3e6}
 .pay .pn{font-size:12px;opacity:.75;margin-top:8px}
 .pay.mini{margin-top:10px}.pay.mini .pt{font-size:12px}
 </style>
+<style>/* Versão B (teste 50/50): página enxuta, oferta logo depois do "por dentro" */
+html.vb body{display:flex;flex-direction:column}html.vb body>*{order:20}html.vb .xb{display:none!important}
+html.vb [data-ob="1"]{order:1}html.vb [data-ob="2"]{order:2}html.vb [data-ob="3"]{order:3}html.vb [data-ob="4"]{order:4}html.vb [data-ob="5"]{order:5}html.vb [data-ob="6"]{order:6}html.vb [data-ob="7"]{order:7}html.vb [data-ob="8"]{order:8}html.vb [data-ob="9"]{order:9}html.vb [data-ob="10"]{order:10}html.vb [data-ob="11"]{order:11}</style>
+<script>(function(){try{var q=new URLSearchParams(location.search).get('v'),v=(q==='a'||q==='b')?q:null;
+if(!v){try{v=localStorage.getItem('gc_v')}catch(e){}}if(v!=='a'&&v!=='b'){v=Math.random()<.5?'a':'b'}
+try{localStorage.setItem('gc_v',v)}catch(e){}window.GC_V=v;if(v==='b')document.documentElement.classList.add('vb')}catch(e){}})();</script>
 </head>
 <body>
-<div class="top">📦 Descarga digital inmediata · Pago único · Imprime cuantas veces quieras</div>
+<div class="top" data-ob="1">📦 Descarga digital inmediata · Pago único · Imprime cuantas veces quieras</div>
 
-<section class="dark hero">
+<section data-ob="2" class="dark hero">
  <div class="w center">
   <div class="eyebrow">GeoCrea · Para casa y para el aula · 7 a 12 años</div>
   <h1>Los niños no colorean mapas. <span class="hl rot" id="rot">Construyen el mundo.</span></h1>
@@ -244,7 +250,7 @@ footer a{color:#cbd3e6}
  </div>
 </section>
 
-<section class="fol">
+<section data-ob="3" class="fol">
  <div class="w center">
   <h2>Así es el material <span class="mark">por dentro</span></h2>
   <p class="lead">Mira cómo son las páginas que vas a imprimir: portadas, proyectos e instrucciones paso a paso.</p>
@@ -274,7 +280,7 @@ footer a{color:#cbd3e6}
 
 
 
-<section>
+<section class="xb">
  <div class="w">
   <h2>Con GeoCrea, ya no tienes que…</h2>
   <ul class="nolist">
@@ -288,7 +294,7 @@ footer a{color:#cbd3e6}
  </div>
 </section>
 
-<section class="dark">
+<section class="dark xb">
  <div class="w">
   <h2>8 kits. El mundo entero, <span class="hl">con las manos.</span></h2>
   <p class="lead">Toca un kit, desliza o usa las flechas para ver todo lo que trae, página por página.</p>
@@ -298,7 +304,7 @@ footer a{color:#cbd3e6}
  </div>
 </section>
 
-<section class="paper">
+<section data-ob="6" class="paper">
  <div class="w">
   <h2>De la impresora… <span class="mark">a esto.</span></h2>
   <p class="lead">Desliza: a la izquierda, la hoja que imprimes. A la derecha, lo que arman los niños.</p>
@@ -307,7 +313,7 @@ footer a{color:#cbd3e6}
  </div>
 </section>
 
-<section class="sand">
+<section class="sand xb">
  <div class="w">
   <h2>Hojea las <span class="mark">páginas</span></h2>
   <p class="lead">Páginas reales de los kits, las mismas que vas a imprimir.</p>
@@ -316,7 +322,7 @@ footer a{color:#cbd3e6}
  </div>
 </section>
 
-<section class="bns">
+<section data-ob="5" class="bns">
  <div class="w center">
   <div class="eyebrow">Y eso no es todo…</div>
   <h2>Además te llevas <span class="mark">4 bonus de regalo</span></h2>
@@ -331,7 +337,7 @@ footer a{color:#cbd3e6}
  </div>
 </section>
 
-<section>
+<section class="xb">
  <div class="w">
   <h2>Una clase. <span class="mark">Cero preparación.</span></h2>
   <div class="steps">
@@ -345,7 +351,7 @@ footer a{color:#cbd3e6}
  </div>
 </section>
 
-<section class="proof">
+<section data-ob="7" class="proof">
  <div class="w center">
   <div class="eyebrow pe">Compras reales</div>
   <h2>Ya compraron GeoCrea <span class="mark">desde 8 países</span></h2>
@@ -361,7 +367,7 @@ footer a{color:#cbd3e6}
  </div>
 </section>
 
-<section class="dark" id="oferta">
+<section data-ob="4" class="dark" id="oferta">
  <div class="w">
   <h2>Llévate la colección <span class="hl">GeoCrea completa</span></h2>
     <div class="anc">
@@ -404,7 +410,7 @@ footer a{color:#cbd3e6}
  </div>
 </section>
 
-<section>
+<section data-ob="8">
  <div class="w">
   <h2>Cómo recibes el acceso</h2>
   <div class="access">
@@ -415,7 +421,7 @@ footer a{color:#cbd3e6}
  </div>
 </section>
 
-<section class="paper">
+<section data-ob="9" class="paper">
  <div class="w">
   <div class="guar">
    <div class="seal"><div><b>7</b><small>DÍAS</small></div></div>
@@ -424,7 +430,7 @@ footer a{color:#cbd3e6}
  </div>
 </section>
 
-<section>
+<section data-ob="10">
  <div class="w">
   <h2>Preguntas frecuentes</h2>
   <details><summary>¿Me envían algo físico?</summary><p>No. Es un producto digital: recibes los PDFs para imprimir en casa o en la escuela.</p></details>
@@ -443,7 +449,7 @@ footer a{color:#cbd3e6}
  </div>
 </section>
 
-<section class="dark center">
+<section data-ob="11" class="dark center">
  <div class="w">
   <h2>Tu próxima clase de geografía puede ser <span class="hl">la que recuerden.</span></h2>
   <p class="lead">Porque construyeron el mundo con sus propias manos, no porque colorearon otro mapa.</p>
@@ -541,7 +547,7 @@ if(m)c('set','criativo',m[0].toUpperCase());
 if(cont){var p=cont.split('|');c('set','anuncio',p[0].slice(0,60));if(p[1])c('set','ad_id',p[1])}
 if(camp){var pc=camp.split('|');c('set','campanha',pc[0].slice(0,60))}
 if(term)c('set','posicionamento',term.split('|')[0].slice(0,40));
-c('set','origem',q.get('utm_source')||(document.referrer?'ref':'direto'));
+c('set','variante',(window.GC_V||'a').toUpperCase());c('set','origem',q.get('utm_source')||(document.referrer?'ref':'direto'));
 var tag=function(){try{var o=JSON.parse(localStorage.getItem('gb_click')||'null');if(o&&o.cid){c('set','gb_click',o.cid);c('identify',o.cid);return 1}}catch(e){}};
 if(!tag())addEventListener('load',function(){setTimeout(tag,3000)});
 var once={};var ev=function(n){if(once[n])return;once[n]=1;c('event',n)};
