@@ -508,7 +508,7 @@ g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
  else go(document.getElementById('cmps').closest('section'))})}
 
 kits.addEventListener('click',e=>{const v=e.target.closest('.kv');if(!v)return;const k=K[+v.closest('.kit').dataset.i];openLB([[k.img,'Portada',undefined,k.t,1]].concat(k.pg),0)});
-const big=im=>{let u=im.currentSrc||im.src;u=u.replace(/([?&])w=\d+/,'$1w=1400');u=u.replace(/mockup-topo-\d+/,'mockup-topo-1200').replace(/hero8-\d+/,'hero8-1200');return u};
+const big=im=>{let u=im.currentSrc||im.src;u=u.replace(/([?&])w=\d+/,'$1w=1400');u=u.replace(/mockup-topo-\d+/,'mockup-topo-1200').replace(/hero8-\d+/,'hero8-1200').replace(/heroc1-\d+/,'heroc1-1200');return u};
 document.querySelectorAll('.hero .mock,.photo img,.offer .img').forEach(im=>{im.classList.add('zm');im.addEventListener('click',()=>openLB([[big(im),im.alt||'GeoCrea','', '',1]],0))});
 // slider
 const P=[['🌋 Volcán','756e3c342e42b180e35dddb500da2e2f','81bf60d4142454b479ab87f3a5dc9a0a','png'],['🧭 Triorama','6d6696d42820e8a7953b5f2828536428','61f64f11bbcdc333fe5474c9052e6164','jpg'],['🪐 Sistema solar','bcc31748adbb5e291b55d53a380d7341','67b81d6e05a43da2e4a0c937add420f4','jpg']];
