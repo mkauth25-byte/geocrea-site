@@ -509,6 +509,7 @@ if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es
 {const g=document.querySelector('.fol .gl');const go=el=>el&&el.scrollIntoView({behavior:'smooth',block:'start'});
 document.getElementById('folv').addEventListener('click',()=>{openLB([].concat(...K.filter(k=>!k.bn).map(k=>k.pg.map(p=>[p[0],p[1],p[2],k.n]))),0)});
 g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=b.dataset.g;
+ if(document.documentElement.classList.contains('vb')&&(w==='kits'||w==='bonus')){const ks=K.filter(k=>w==='kits'?!k.bn:k.bn);openLB([].concat(...ks.map(k=>[[k.img,'Portada',undefined,k.t,1]].concat(k.pg.map(p=>[p[0],p[1],p[2],k.n])))),0);return}
  if(w==='kits'){setK(0);go(document.getElementById('tabs').closest('section'))}
  else if(w==='bonus'){const i=K.findIndex(k=>k.bn);if(i>=0)setK(i);go(document.getElementById('tabs').closest('section'))}
  else go(document.getElementById('cmps').closest('section'))})}
