@@ -179,7 +179,7 @@ input.rng{width:100%;max-width:620px;display:block;margin:14px auto 0;accent-col
 .fp img{border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.18);background:#fff}
 .fp p{font-family:Caveat,cursive;font-size:22px;text-align:center;margin-top:8px}
 .fp small{display:block;text-align:center;color:var(--orange);font-weight:800;letter-spacing:.1em;font-size:12px}
-.swipe{text-align:center;font-family:Caveat,cursive;font-size:22px;opacity:.7}
+.swipe{text-align:center;font-family:Caveat,cursive;font-size:22px;opacity:.7;cursor:pointer}#lbi{cursor:pointer}
 /* steps */
 .steps{max-width:620px;margin:20px auto 0;display:grid;gap:12px}
 .step{display:flex;gap:14px;background:var(--paper);border:2px solid #ecdfc8;border-radius:16px;padding:14px}
@@ -452,7 +452,7 @@ footer a{color:#cbd3e6}
  </div>
 </section>
 
-<div class="lbox" id="lb"><button class="x" id="lbx" aria-label="Cerrar">×</button><button class="ar l" id="lbl" aria-label="Anterior">‹</button><div class="fr"><img id="lbi" alt=""><div class="wm">MUESTRA</div></div><p id="lbt"></p><a class="cta lbcta" href="#oferta">LO QUIERO · <span class="pr">US$ 6,90</span> →</a><button class="ar r" id="lbr" aria-label="Siguiente">›</button></div>
+<div class="lbox" id="lb"><button class="x" id="lbx" aria-label="Cerrar">×</button><button class="ar l" id="lbl" aria-label="Anterior">‹</button><div class="fr"><img id="lbi" alt="" decoding="async"><div class="wm">MUESTRA</div></div><p id="lbt"></p><a class="cta lbcta" href="#oferta">LO QUIERO · <span class="pr">US$ 6,90</span> →</a><button class="ar r" id="lbr" aria-label="Siguiente">›</button></div>
 <footer><div class="sup"><b>¿Dudas? Te ayudamos</b><a class="wa" href="https://wa.me/5541996469214?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20GeoCrea" target="_blank" rel="noopener">💬 WhatsApp de soporte</a><span>Atención de 9 a 22 h</span><a class="ml" href="mailto:suporte@novadigital.company">✉️ suporte@novadigital.company</a></div><p>Pago seguro procesado por Hotmart · El cargo aparece a nombre de Hotmart · Garantía de 7 días con reembolso del 100%</p>GeoCrea · Material educativo digital para imprimir. Las fotos de proyectos armados son ilustrativas.<br>Este sitio no forma parte de Facebook ni de Meta Platforms, Inc.<br><a class="pl" href="/politicas/#reembolso">Reembolso</a> · <a class="pl" href="/politicas/#terminos">Términos</a> · <a class="pl" href="/politicas/#privacidad">Privacidad</a> · <a class="pl" href="/politicas/#contacto">Contacto</a></footer>
 
 <div class="sticky" id="sticky"><div>GeoCrea · 8 kits + 4 bonus</div><a class="cta go" id="stcta" href="#oferta">VER OFERTA ↓</a></div>
@@ -526,6 +526,37 @@ const st=document.getElementById('sticky');addEventListener('scroll',()=>st.clas
 }
 </script>
 <script>(function(){try{var id=(window.CONFIG||{}).CLARITY;if(!id||localStorage.getItem('gc_dono'))return;function go(){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",id);}if(document.readyState==='complete')setTimeout(go,2500);else addEventListener('load',function(){setTimeout(go,2500)});}catch(e){}})();</script>
+<script>/* Cliques mortos (Clarity): tocar na foto ampliada avança; tocar em "desliza" rola as páginas */
+(function(){var lb=document.getElementById('lb'),i=document.getElementById('lbi');
+if(i)i.addEventListener('click',function(e){e.stopPropagation();var r=i.getBoundingClientRect(),n=lb.classList.contains('one');if(n){lb.classList.remove('on');return}document.getElementById(e.clientX<r.left+r.width/3?'lbl':'lbr').click()});
+document.querySelectorAll('.swipe').forEach(function(s){s.addEventListener('click',function(){var f=s.previousElementSibling;if(f&&f.scrollBy)f.scrollBy({left:f.clientWidth*.8,behavior:'smooth'})})});
+})();</script>
+<script>/* Clarity: etiquetas por criativo + eventos do funil + id do AdsTrackr (não manda nada pro Meta) */
+(function(){try{if(window.GC_DONO)return;
+var w=window;w.clarity=w.clarity||function(){(w.clarity.q=w.clarity.q||[]).push(arguments)};
+var c=function(){try{w.clarity.apply(null,arguments)}catch(e){}};
+var q=new URLSearchParams(location.search),cont=q.get('utm_content')||'',camp=q.get('utm_campaign')||'',term=q.get('utm_term')||'';
+var m=cont.match(/\bC\d{1,3}\b/i);
+if(m)c('set','criativo',m[0].toUpperCase());
+if(cont){var p=cont.split('|');c('set','anuncio',p[0].slice(0,60));if(p[1])c('set','ad_id',p[1])}
+if(camp){var pc=camp.split('|');c('set','campanha',pc[0].slice(0,60))}
+if(term)c('set','posicionamento',term.split('|')[0].slice(0,40));
+c('set','origem',q.get('utm_source')||(document.referrer?'ref':'direto'));
+var tag=function(){try{var o=JSON.parse(localStorage.getItem('gb_click')||'null');if(o&&o.cid){c('set','gb_click',o.cid);c('identify',o.cid);return 1}}catch(e){}};
+if(!tag())addEventListener('load',function(){setTimeout(tag,3000)});
+var once={};var ev=function(n){if(once[n])return;once[n]=1;c('event',n)};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button,img,.kv,.tab,.cmp,#folv');if(!a)return;
+ if(a.matches('a.cta.go'))ev('ver_oferta_click');
+ else if(a.matches('a.cta')){ev('quiero_click');c('upgrade','quiero_click')}
+ else if(a.matches('.wa'))ev('whatsapp_click');
+ else if(a.matches('.tab'))ev('kit_tab');
+ else if(a.closest('.pstrip')||a.matches('.kv,.zm,#folv')||a.closest('#flip'))ev('galeria_abre');
+ else if(a.closest('.fol .gl'))ev('material_botao');
+},true);
+if('IntersectionObserver' in w){var watch=function(sel,n){var el=document.querySelector(sel);if(!el)return;var o=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){ev(n);o.disconnect()}},{threshold:.25});o.observe(el)};
+ watch('#tabs','viu_kits');watch('#cmps','viu_antes_depois');watch('#oferta','viu_oferta')}
+var d=[25,50,75];addEventListener('scroll',function(){var h=document.body.scrollHeight-innerHeight;if(h<=0)return;var r=scrollY/h*100;d.forEach(function(x){if(r>=x)ev('rolou_'+x)})},{passive:true});
+}catch(e){}})();</script>
 <script>(function(){
 var I='https://cdn.jsdelivr.net/npm/simple-icons@13/icons/';
 var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
