@@ -224,6 +224,22 @@ footer a{color:#cbd3e6}
 .covs img{width:92px;flex:none;border-radius:6px;scroll-snap-align:start;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .fp.ph img{border-radius:22px;border:6px solid #111;background:#111}
 @media(min-width:760px){.lvls{grid-template-columns:1fr 1fr}}
+.wchat{max-width:380px;margin:26px auto 0;text-align:left}
+.wq{font-weight:800;font-size:17px;margin-bottom:10px;text-align:center}
+.wbox{border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.18);background:#efeae2}
+.whd{display:flex;gap:10px;align-items:center;background:#075e54;color:#fff;padding:10px 12px}
+.whd small{display:block;font-size:12px;opacity:.8}
+.wav{width:34px;height:34px;border-radius:50%;background:#f5b700;display:grid;place-items:center;font-size:20px}
+.wbody{padding:14px 12px;display:flex;flex-direction:column;gap:8px;color:#111}
+.mi{max-width:85%;padding:8px 11px;border-radius:10px;font-size:15px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.mi.in{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.mi.out{background:#d9fdd3;align-self:flex-end;border-top-right-radius:2px}
+.wnote{font-size:12.5px;opacity:.65;margin-top:8px;text-align:center}
+.who{display:grid;gap:14px;margin-top:18px}
+.who>div{background:#fff;border-radius:16px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.who h3{font-size:21px;margin-bottom:8px}.who ul{padding-left:18px}.who li{margin:4px 0}
+@media(min-width:760px){.who{grid-template-columns:1fr 1fr}}
+.ppk{display:block;text-align:center;font-size:14px;opacity:.85;margin-top:6px}
 </style>
 </head>
 <body>
@@ -288,6 +304,17 @@ footer a{color:#cbd3e6}
  </div>
 </section>
 
+<section class="sand">
+ <div class="w">
+  <h2>En casa <span class="mark">o en el aula</span></h2>
+  <p class="lead">El mismo material, dos maneras de usarlo.</p>
+  <div class="who">
+   <div><h3>🏠 Para mamá y papá</h3><ul><li>10 minutos al día, sin preparar nada.</li><li>La App le lee, tú solo acompañas.</li><li>Menos pantalla "vacía", más lectura de verdad.</li></ul></div>
+   <div><h3>🍎 Para la maestra</h3><ul><li>Una secuencia de lectoescritura lista, del nivel 1 al 5.</li><li>Imprime las copias que necesites para tu salón.</li><li>Una hoja por clase: sabes qué sigue mañana.</li></ul></div>
+  </div>
+ </div>
+</section>
+
 <section class="dark xb">
  <div class="w">
   <h2>5 niveles. Del sonido a la frase, <span class="hl">un paso por día.</span></h2>
@@ -320,7 +347,9 @@ footer a{color:#cbd3e6}
    <div class="fp ph"><img loading="lazy" src="img/app/app-shot-6.webp" alt="La ruleta de Leo" width="300" height="649"><small>App</small><p>🎡 Gira y di una palabra</p></div>
   </div>
   <p class="swipe">desliza para ver más →</p>
-  <div class="photo"><img class="zm" loading="lazy" src="img/g7-logro-640.webp" alt="Niño feliz con su hoja de primeras frases"><span>Lo que escuchó en el celular, lo lee en papel ✏️</span></div>
+  <h3 class="ct">De la hoja… a leer solo 📖</h3><div class="cmp" id="cmp"><img class="after" loading="lazy" decoding="async" alt="Niño feliz leyendo su hoja" src="img/g7-logro-640.webp"><img class="before" loading="lazy" decoding="async" alt="Hoja de primeras frases" src="img/p4.webp"><div class="bar"></div><div class="knob">⇆</div><span class="lb l1">La hoja impresa</span><span class="lb l2">Leyendo solo ✏️</span></div><input class="rng" type="range" min="0" max="100" value="50" aria-label="Comparar">
+  <p class="center" style="font-size:13px;opacity:.6;margin-top:8px">Foto ilustrativa con páginas reales del material.</p>
+  <div class="wchat"><p class="wq">“¿Sirve para mi hijo de 4 años?”</p><div class="wbox"><div class="whd"><span class="wav">🦁</span><div><b>Soporte LeoFácil</b><small>en línea</small></div></div><div class="wbody"><div class="mi in">¿Sirve para mi hijo de 4 años?</div><div class="mi out">¡Sí! 😊 Empieza por el Nivel 1, con sonidos y letras. Leo le lee cada palabra en la App y él la practica en la hoja, a su ritmo. Los de 5 y 6 avanzan más rápido a sílabas y frases.</div></div></div><p class="wnote">Pregunta frecuente por WhatsApp · conversación ilustrativa.</p></div>
  </div>
 </section>
 
@@ -396,6 +425,7 @@ footer a{color:#cbd3e6}
    <div class="r"><span>8 bonos de regalo</span><b>US$ 15,20</b></div>
    <div class="t"><span>Valor total</span><s>US$ 39,10</s></div>
    <div class="h">Hoy, todo junto por <span class="pr">US$ 6,90</span></div>
+   <span class="ppk">Menos de US$ 0,70 por cuaderno, con la App y los 8 bonos de regalo.</span>
   </div>
   <div class="offer">
    <div class="hd">APP + 10 CUADERNOS + 8 BONOS</div>
@@ -416,6 +446,7 @@ footer a{color:#cbd3e6}
     <a class="btn cta" href="#oferta">QUIERO EL KIT LEOFÁCIL →</a>
     <p class="secure">🔒 Acceso inmediato · Pago seguro</p>
     <div class="pay" data-pay></div>
+    <div class="wchat"><p class="wq">“¿Me llega algo a mi casa?”</p><div class="wbox"><div class="whd"><span class="wav">🦁</span><div><b>Soporte LeoFácil</b><small>en línea</small></div></div><div class="wbody"><div class="mi in">¿Me llega algo a mi casa?</div><div class="mi out">No se envía nada físico 📩 Al pagar te llega al email el acceso a la App y a los 10 cuadernos. Imprimes la hoja del día en casa o en la escuela, las veces que quieras.</div></div></div><p class="wnote">Pregunta frecuente por WhatsApp · conversación ilustrativa.</p></div>
    </div>
   </div>
  </div>
@@ -429,6 +460,7 @@ footer a{color:#cbd3e6}
    <div class="step"><b class="n">2</b><div><h4>Recibe el acceso por email</h4><p>Con la App y los cuadernos listos para descargar.</p></div></div>
    <div class="step"><b class="n">3</b><div><h4>Empiezan hoy</h4><p>Abre la App, imprime la hoja 1 del nivel 1 y listo.</p></div></div>
   </div>
+  <div class="wchat"><p class="wq">“¿Necesito impresora a color?”</p><div class="wbox"><div class="whd"><span class="wav">🦁</span><div><b>Soporte LeoFácil</b><small>en línea</small></div></div><div class="wbody"><div class="mi in">¿Necesito impresora a color?</div><div class="mi out">No hace falta 🖨️ Se ve bien en blanco y negro y a los niños les encanta colorear las hojas. Sirve la hoja común de la impresora.</div></div></div><p class="wnote">Pregunta frecuente por WhatsApp · conversación ilustrativa.</p></div>
  </div>
 </section>
 
@@ -483,6 +515,7 @@ const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbt=do
 document.querySelectorAll('.zm,#appc img').forEach(im=>im.addEventListener('click',()=>{lbi.src=im.currentSrc||im.src;lbt.textContent=im.alt||'';lb.classList.add('on','nowm','one')}));
 document.getElementById('lbx').onclick=()=>lb.classList.remove('on');lb.addEventListener('click',e=>{if(e.target===lb||e.target===lbi)lb.classList.remove('on')});
 document.querySelectorAll('.swipe').forEach(s=>s.addEventListener('click',()=>{const f=s.previousElementSibling;if(f&&f.scrollBy)f.scrollBy({left:f.clientWidth*.8,behavior:'smooth'})}));
+{const cmp=document.getElementById('cmp');if(cmp){const cB=cmp.querySelector('.before'),bar=cmp.querySelector('.bar'),kn=cmp.querySelector('.knob'),rng=cmp.nextElementSibling;const setX=v=>{v=Math.max(0,Math.min(100,v));cB.style.clipPath=`inset(0 ${100-v}% 0 0)`;bar.style.left=v+'%';kn.style.left=v+'%';rng.value=v};rng.addEventListener('input',()=>setX(+rng.value));let drag=false;const mv=e=>{if(!drag)return;const r=cmp.getBoundingClientRect();setX((e.clientX-r.left)/r.width*100)};cmp.addEventListener('pointerdown',e=>{drag=true;mv(e)});addEventListener('pointerup',()=>drag=false);cmp.addEventListener('pointermove',mv)}}
 const st=document.getElementById('sticky');addEventListener('scroll',()=>st.classList.toggle('show',scrollY>600&&scrollY<document.body.scrollHeight-innerHeight-500),{passive:true});}
 </script>
 <script>(function(){
